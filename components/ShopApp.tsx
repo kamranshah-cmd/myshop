@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import type { Customer, Expense, LedgerInput, Product, Purchase, PurchaseInput, Sale, SaleInput, ShopDB, Supplier } from "@/lib/shop";
 import { customerBalance, emptyDB, fmtDate, seedDB, STORAGE_KEY, supplierBalance, todayStr, uid } from "@/lib/shop";
+import type { Session, ShopUser } from "@/lib/auth";
+import { clearSession, loadSession, saveSession } from "@/lib/auth";
+import LoginView from "./LoginView";
 import DashboardView from "./DashboardView";
 import ProductsView from "./ProductsView";
 import { CustomersView, SuppliersView } from "./PeopleViews";
@@ -41,6 +44,7 @@ function loadInitialDB(): ShopDB {
 
 export default function ShopApp() {
   const [db, setDb] = useState<ShopDB>(loadInitialDB);
+  const [session, setSession] = useState<Session | null>(loadSession);
   const [section, setSection] = useState<Section>("dashboard");
   const [khataTarget, setKhataTarget] = useState<{ id: string; nonce: number } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -213,6 +217,20 @@ export default function ShopApp() {
     setSection("dashboard");
   }
 
+  function handleLogin(user: ShopUser) {
+    setSession(saveSession(user));
+  }
+
+  function handleLogout() {
+    clearSession();
+    setSession(null);
+    setSection("dashboard");
+  }
+
+  if (!session) {
+    return <LoginView onLogin={handleLogin} />;
+  }
+
   const udhaarTotal = db.customers.reduce((s, c) => s + Math.max(0, customerBalance(db, c.id)), 0);
   const lowStockCount = db.products.filter((p) => p.stock <= 5).length;
 
@@ -255,7 +273,22 @@ export default function ShopApp() {
             ))}
           </nav>
           <div className="border-t border-zinc-800 px-5 py-4">
-            <p className="text-xs text-zinc-400">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-black text-white">
+                {session.displayName.trim().charAt(0).toUpperCase() || "?"}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-bold text-white">{session.displayName}</span>
+                <span className="block truncate text-xs text-zinc-500">@{session.username}</span>
+              </span>
+            </div>
+            <button
+              onClick={handleLogout}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm font-bold text-red-400 transition hover:bg-red-500/20"
+            >
+              🚪 Logout
+            </button>
+            <p className="mt-3 text-xs text-zinc-400">
               {fmtDate(todayStr())} • {db.products.length} products • {db.sales.length} sales
             </p>
             <button onClick={() => setConfirmReset(true)} className="mt-2 text-xs font-semibold text-zinc-500 transition hover:text-red-400">
@@ -273,7 +306,16 @@ export default function ShopApp() {
               <p className="text-lg font-black text-zinc-900 dark:text-zinc-50">
                 My<span className="text-emerald-600 dark:text-emerald-400">Shop</span> 🏪
               </p>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">{fmtDate(todayStr())}</span>
+              <div className="flex items-center gap-2">
+                <span className="hidden text-xs text-zinc-500 sm:block dark:text-zinc-400">{fmtDate(todayStr())}</span>
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 transition hover:bg-red-100 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300"
+                  title={`Logout (${session.displayName})`}
+                >
+                  🚪 Logout
+                </button>
+              </div>
             </div>
             <nav className="flex gap-1.5 overflow-x-auto px-3 pb-3">
               {NAV.map((n) => (
