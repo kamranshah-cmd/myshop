@@ -14,6 +14,7 @@ import {
   totalReceivable,
 } from "@/lib/shop";
 import { Badge, StatCard } from "./ui";
+import { expenseCategoryLabel, paymentLabel, unitLabel, useLang } from "@/lib/i18n";
 
 function last7Days(db: ShopDB) {
   const days: { label: string; date: string; total: number }[] = [];
@@ -34,6 +35,7 @@ export default function DashboardView({
   db: ShopDB;
   onNavigate: (section: string) => void;
 }) {
+  const { t } = useLang();
   const today = todayStr();
   const todaySales = db.sales.filter((s) => s.date === today).reduce((s, x) => s + x.total, 0);
   const totalSales = db.sales.reduce((s, x) => s + x.total, 0);
@@ -72,38 +74,38 @@ export default function DashboardView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Assalam-o-Alaikum 👋</h1>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("dash.hello")} 👋</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Aaj {fmtDate(today)} — dukaan ka saara hisaab ek nazar mein
+            {fmtDate(today)} — {t("dash.subtitle")}
           </p>
         </div>
         <div className="flex gap-2">
           <button onClick={() => onNavigate("sales")} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
-            + Nayi Sale
+            {t("dash.newSale")}
           </button>
           <button onClick={() => onNavigate("kharcha")} className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
-            + Kharcha
+            {t("dash.newKharcha")}
           </button>
         </div>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard title="Aaj Ki Sale" value={fmtRs(todaySales)} sub={`${db.sales.filter((s) => s.date === today).length} sales aaj`} />
-        <StatCard title="Kul Sale" value={fmtRs(totalSales)} sub={`${db.sales.length} invoices`} />
-        <StatCard title="Munafa (Profit)" value={fmtRs(profit)} sub="Kharcha nikalne ke baad" accent={profit >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600"} />
-        <StatCard title="Kul Kharcha" value={fmtRs(totalExpenses)} sub={`${db.expenses.length} entries`} accent="text-amber-600 dark:text-amber-400" />
-        <StatCard title="Udhaar Lena Hai" value={fmtRs(receivable)} sub="Customers se lena" accent="text-sky-600 dark:text-sky-400" />
-        <StatCard title="Supplier Dena Hai" value={fmtRs(payable)} sub="Suppliers ko dena" accent="text-red-500" />
-        <StatCard title="Stock Ki Value" value={fmtRs(stockValue(db))} sub={`${db.products.length} products`} />
-        <StatCard title="Kul Purchase" value={fmtRs(totalPurchase)} sub={`${db.purchases.length} purchases`} />
+        <StatCard title={t("dash.todaySales")} value={fmtRs(todaySales)} sub={`${db.sales.filter((s) => s.date === today).length} ${t("dash.salesToday")}`} />
+        <StatCard title={t("dash.totalSales")} value={fmtRs(totalSales)} sub={`${db.sales.length} ${t("dash.invoices")}`} />
+        <StatCard title={t("dash.profit")} value={fmtRs(profit)} sub={t("dash.profitSub")} accent={profit >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600"} />
+        <StatCard title={t("dash.totalKharcha")} value={fmtRs(totalExpenses)} sub={`${db.expenses.length} ${t("dash.entries")}`} accent="text-amber-600 dark:text-amber-400" />
+        <StatCard title={t("dash.receivable")} value={fmtRs(receivable)} sub={t("dash.receivableSub")} accent="text-sky-600 dark:text-sky-400" />
+        <StatCard title={t("dash.payable")} value={fmtRs(payable)} sub={t("dash.payableSub")} accent="text-red-500" />
+        <StatCard title={t("dash.stockValue")} value={fmtRs(stockValue(db))} sub={`${db.products.length} ${t("dash.productsWord")}`} />
+        <StatCard title={t("dash.totalPurchase")} value={fmtRs(totalPurchase)} sub={`${db.purchases.length} ${t("dash.purchasesWord")}`} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* 7 din ki sale chart */}
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 lg:col-span-2">
-          <h3 className="font-bold text-zinc-900 dark:text-zinc-50">Pichle 7 Din Ki Sale</h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Rozana ki kul sale (Rs.)</p>
+          <h3 className="font-bold text-zinc-900 dark:text-zinc-50">{t("dash.last7")}</h3>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("dash.last7Sub")}</p>
           <div className="mt-4 flex h-40 items-end gap-2 sm:gap-3">
             {days.map((d) => (
               <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
@@ -123,16 +125,16 @@ export default function DashboardView({
 
         {/* Kharcha category */}
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <h3 className="font-bold text-zinc-900 dark:text-zinc-50">Kharcha — Category Wise</h3>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Kis cheez par zyada kharcha?</p>
+          <h3 className="font-bold text-zinc-900 dark:text-zinc-50">{t("dash.kharchaCat")}</h3>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("dash.kharchaCatSub")}</p>
           {expenseByCat.length === 0 ? (
-            <p className="mt-6 text-sm text-zinc-500">Abhi koi kharcha record nahi hua.</p>
+            <p className="mt-6 text-sm text-zinc-500">{t("dash.noKharcha")}</p>
           ) : (
             <div className="mt-4 space-y-3">
               {expenseByCat.map(([cat, amt]) => (
                 <div key={cat}>
                   <div className="mb-1 flex justify-between text-xs">
-                    <span className="font-medium text-zinc-700 dark:text-zinc-300">{cat}</span>
+                    <span className="font-medium text-zinc-700 dark:text-zinc-300">{expenseCategoryLabel(t, cat)}</span>
                     <span className="font-bold text-zinc-900 dark:text-zinc-100">{fmtRs(amt)}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
@@ -149,13 +151,13 @@ export default function DashboardView({
         {/* Recent sales */}
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-bold text-zinc-900 dark:text-zinc-50">Aakhri Sales</h3>
+            <h3 className="font-bold text-zinc-900 dark:text-zinc-50">{t("dash.recentSales")}</h3>
             <button onClick={() => onNavigate("sales")} className="text-xs font-bold text-emerald-600 hover:underline">
-              Sab dekho →
+              {t("dash.viewAll")}
             </button>
           </div>
           {recentSales.length === 0 ? (
-            <p className="text-sm text-zinc-500">Abhi koi sale record nahi hai.</p>
+            <p className="text-sm text-zinc-500">{t("dash.noSales")}</p>
           ) : (
             <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {recentSales.map((s) => (
@@ -168,7 +170,7 @@ export default function DashboardView({
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">{fmtRs(s.total)}</p>
-                    <Badge tone={s.paymentType === "Cash" ? "green" : s.paymentType === "Udhaar" ? "amber" : "blue"}>{s.paymentType}</Badge>
+                    <Badge tone={s.paymentType === "Cash" ? "green" : s.paymentType === "Udhaar" ? "amber" : "blue"}>{paymentLabel(t, s.paymentType)}</Badge>
                   </div>
                 </li>
               ))}
@@ -181,20 +183,20 @@ export default function DashboardView({
           <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-bold text-zinc-900 dark:text-zinc-50">
-                ⚠️ Stock Khatam Hone Wala <span className="text-red-500">({lowStock.length})</span>
+                ⚠️ {t("dash.lowStock")} <span className="text-red-500">({lowStock.length})</span>
               </h3>
               <button onClick={() => onNavigate("products")} className="text-xs font-bold text-emerald-600 hover:underline">
-                Products →
+                {t("nav.products")} →
               </button>
             </div>
             {lowStock.length === 0 ? (
-              <p className="text-sm text-zinc-500">Sab stock theek hai ✅</p>
+              <p className="text-sm text-zinc-500">{t("dash.stockOk")}</p>
             ) : (
               <ul className="space-y-2">
                 {lowStock.slice(0, 5).map((p) => (
                   <li key={p.id} className="flex items-center justify-between text-sm">
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">{p.name}</span>
-                    <Badge tone="red">Sirf {p.stock} {p.unit} bacha</Badge>
+                    <Badge tone="red">{t("dash.onlyLeft", { stock: p.stock, unit: unitLabel(t, p.unit) })}</Badge>
                   </li>
                 ))}
               </ul>
@@ -202,26 +204,29 @@ export default function DashboardView({
           </div>
 
           <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <h3 className="mb-3 font-bold text-zinc-900 dark:text-zinc-50">Sab Se Zyada Bikne Wale</h3>
+            <h3 className="mb-3 font-bold text-zinc-900 dark:text-zinc-50">{t("dash.topProducts")}</h3>
             {topProducts.length === 0 ? (
-              <p className="text-sm text-zinc-500">Sale karne ke baad yahan dikhega.</p>
+              <p className="text-sm text-zinc-500">{t("dash.noTop")}</p>
             ) : (
               <ul className="space-y-2">
-                {topProducts.map((t, i) => (
-                  <li key={t.name} className="flex items-center justify-between text-sm">
+                {topProducts.map((t_, i) => (
+                  <li key={t_.name} className="flex items-center justify-between text-sm">
                     <span className="font-medium text-zinc-800 dark:text-zinc-200">
-                      {i + 1}. {t.name}
+                      {i + 1}. {t_.name}
                     </span>
                     <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {t.qty} pcs • <b className="text-zinc-900 dark:text-zinc-100">{fmtRs(t.amount)}</b>
+                      {t_.qty} {t("dash.pieces")} • <b className="text-zinc-900 dark:text-zinc-100">{fmtRs(t_.amount)}</b>
                     </span>
                   </li>
                 ))}
               </ul>
             )}
             <p className="mt-3 border-t border-zinc-100 pt-2 text-xs text-zinc-500 dark:border-zinc-800">
-              Munafa hisaab: Gross munafa {fmtRs(db.sales.reduce((s, x) => s + (x.total - saleCost(x)), 0))} − Kharcha {fmtRs(totalExpenses)} ={" "}
-              <b>{fmtRs(profit)}</b>
+              {t("dash.profitCalc", {
+                gross: fmtRs(db.sales.reduce((s, x) => s + (x.total - saleCost(x)), 0)),
+                exp: fmtRs(totalExpenses),
+                profit: fmtRs(profit),
+              })}
             </p>
           </div>
         </div>

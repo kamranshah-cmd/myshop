@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Product, ShopDB } from "@/lib/shop";
 import { fmtRs, PRODUCT_CATEGORIES, uid } from "@/lib/shop";
 import { Badge, btnDanger, btnGhost, btnPrimary, btnSecondary, EmptyState, Field, inputCls, Modal, SearchBar, TableWrap, tdCls, thCls } from "./ui";
+import { productCategoryLabel, unitLabel, useLang } from "@/lib/i18n";
 
 const UNITS = ["Piece", "Pack", "Kg", "Bag", "Bottle", "Liter", "Dozen", "Box"];
 
@@ -20,6 +21,7 @@ export default function ProductsView({
   onUpdate: (id: string, p: ProductInput) => void;
   onDelete: (id: string) => void;
 }) {
+  const { t } = useLang();
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState("All");
   const [editing, setEditing] = useState<Product | null>(null);
@@ -61,34 +63,34 @@ export default function ProductsView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Products 📦</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Dukaan ka saara saman — stock, qeemat aur munafa</p>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("prod.title")}</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("prod.subtitle")}</p>
         </div>
-        <button onClick={openAdd} className={btnPrimary}>+ Naya Product</button>
+        <button onClick={openAdd} className={btnPrimary}>{t("prod.new")}</button>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchBar value={search} onChange={setSearch} placeholder="Product ya SKU search karo..." />
+        <SearchBar value={search} onChange={setSearch} placeholder={t("prod.searchPh")} />
         <select value={catFilter} onChange={(e) => setCatFilter(e.target.value)} className={`${inputCls} w-auto`}>
           {categories.map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
         </select>
-        <span className="text-sm text-zinc-500 dark:text-zinc-400">{filtered.length} products</span>
+        <span className="text-sm text-zinc-500 dark:text-zinc-400">{filtered.length} {t("dash.productsWord")}</span>
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState title="Koi product nahi mila" hint="Upar '+ Naya Product' par click karke pehla saman add karo." />
+        <EmptyState title={t("prod.emptyTitle")} hint={t("prod.emptyHint")} />
       ) : (
         <TableWrap>
           <thead>
             <tr>
-              <th className={thCls}>Product</th>
-              <th className={thCls}>Category</th>
-              <th className={thCls}>Purchase</th>
-              <th className={thCls}>Sale Price</th>
-              <th className={thCls}>Stock</th>
-              <th className={thCls}>Action</th>
+              <th className={thCls}>{t("prod.thProduct")}</th>
+              <th className={thCls}>{t("common.category")}</th>
+              <th className={thCls}>{t("prod.thPurchase")}</th>
+              <th className={thCls}>{t("prod.thSale")}</th>
+              <th className={thCls}>{t("prod.thStock")}</th>
+              <th className={thCls}>{t("common.action")}</th>
             </tr>
           </thead>
           <tbody>
@@ -101,18 +103,18 @@ export default function ProductsView({
                     <p className="font-semibold text-zinc-900 dark:text-zinc-100">{p.name}</p>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">{p.sku}</p>
                   </td>
-                  <td className={tdCls}><Badge>{p.category}</Badge></td>
+                  <td className={tdCls}><Badge>{productCategoryLabel(t, p.category)}</Badge></td>
                   <td className={tdCls}>{fmtRs(p.purchasePrice)}</td>
                   <td className={tdCls}>
                     <span className="font-semibold text-zinc-900 dark:text-zinc-100">{fmtRs(p.salePrice)}</span>
                     {m > 0 && <span className="ml-1 text-xs text-emerald-600">(+{m.toFixed(0)}%)</span>}
                   </td>
                   <td className={tdCls}>
-                    <Badge tone={low ? "red" : "green"}>{p.stock} {p.unit}</Badge>
+                    <Badge tone={low ? "red" : "green"}>{p.stock} {unitLabel(t, p.unit)}</Badge>
                   </td>
                   <td className={tdCls}>
-                    <button onClick={() => openEdit(p)} className={btnGhost}>✏️ Edit</button>
-                    <button onClick={() => setConfirmDelete(p)} className={`${btnGhost} hover:!text-red-600`}>🗑️ Delete</button>
+                    <button onClick={() => openEdit(p)} className={btnGhost}>✏️ {t("common.edit")}</button>
+                    <button onClick={() => setConfirmDelete(p)} className={`${btnGhost} hover:!text-red-600`}>🗑️ {t("common.delete")}</button>
                   </td>
                 </tr>
               );
@@ -123,45 +125,45 @@ export default function ProductsView({
 
       {showForm && (
         <Modal
-          title={editing ? "Product Edit Karo" : "Naya Product Add Karo"}
+          title={editing ? t("prod.formEdit") : t("prod.formNew")}
           onClose={() => setShowForm(false)}
           footer={
             <>
-              <button onClick={() => setShowForm(false)} className={btnSecondary}>Cancel</button>
-              <button onClick={save} className={btnPrimary} disabled={!form.name.trim()}>Save Karo</button>
+              <button onClick={() => setShowForm(false)} className={btnSecondary}>{t("common.cancel")}</button>
+              <button onClick={save} className={btnPrimary} disabled={!form.name.trim()}>{t("common.save")}</button>
             </>
           }
         >
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Product Ka Naam *" span2>
-              <input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Misal: Basmati Chawal 5kg" className={inputCls} />
+            <Field label={`${t("common.name")} *`} span2>
+              <input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t("prod.namePh")} className={inputCls} />
             </Field>
-            <Field label="SKU / Code">
-              <input value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} placeholder="KR-001 (khali chor do to auto)" className={inputCls} />
+            <Field label={t("prod.sku")}>
+              <input value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} placeholder={t("prod.skuPh")} className={inputCls} />
             </Field>
-            <Field label="Category">
+            <Field label={t("common.category")}>
               <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputCls}>
-                {PRODUCT_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
-                {!PRODUCT_CATEGORIES.includes(form.category) && <option>{form.category}</option>}
+                {PRODUCT_CATEGORIES.map((c) => <option key={c} value={c}>{productCategoryLabel(t, c)}</option>)}
+                {!PRODUCT_CATEGORIES.includes(form.category) && <option value={form.category}>{form.category}</option>}
               </select>
             </Field>
-            <Field label="Purchase Price (Rs.)">
+            <Field label={t("prod.purchasePrice")}>
               <input type="number" min={0} value={form.purchasePrice || ""} onChange={(e) => setForm({ ...form, purchasePrice: Number(e.target.value) })} placeholder="0" className={inputCls} />
             </Field>
-            <Field label="Sale Price (Rs.)">
+            <Field label={t("prod.salePrice")}>
               <input type="number" min={0} value={form.salePrice || ""} onChange={(e) => setForm({ ...form, salePrice: Number(e.target.value) })} placeholder="0" className={inputCls} />
             </Field>
-            <Field label="Stock (maujooda)">
+            <Field label={t("prod.stockNow")}>
               <input type="number" min={0} value={form.stock} onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })} className={inputCls} />
             </Field>
-            <Field label="Unit">
+            <Field label={t("prod.unit")}>
               <select value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} className={inputCls}>
-                {UNITS.map((u) => <option key={u}>{u}</option>)}
+                {UNITS.map((u) => <option key={u} value={u}>{unitLabel(t, u)}</option>)}
               </select>
             </Field>
             {form.purchasePrice > 0 && (
               <p className="col-span-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300">
-                Har sale par munafa: <b>{fmtRs(form.salePrice - form.purchasePrice)}</b> ({margin.toFixed(0)}%)
+                {t("prod.marginOn")} <b>{fmtRs(form.salePrice - form.purchasePrice)}</b> ({margin.toFixed(0)}%)
               </p>
             )}
           </div>
@@ -170,22 +172,22 @@ export default function ProductsView({
 
       {confirmDelete && (
         <Modal
-          title="Product Delete Karo?"
+          title={t("prod.deleteTitle")}
           onClose={() => setConfirmDelete(null)}
           footer={
             <>
-              <button onClick={() => setConfirmDelete(null)} className={btnSecondary}>Nahi</button>
+              <button onClick={() => setConfirmDelete(null)} className={btnSecondary}>{t("common.no")}</button>
               <button
                 onClick={() => { onDelete(confirmDelete.id); setConfirmDelete(null); }}
                 className={btnDanger}
               >
-                Haan, Delete Karo
+                {t("common.yesDelete")}
               </button>
             </>
           }
         >
           <p className="text-sm text-zinc-600 dark:text-zinc-300">
-            <b>{confirmDelete.name}</b> ({confirmDelete.sku}) hamesha ke liye delete ho jayega. Purani sales par asar nahi parega.
+            {t("prod.deleteBody", { name: confirmDelete.name, sku: confirmDelete.sku })}
           </p>
         </Modal>
       )}

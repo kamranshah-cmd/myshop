@@ -4,6 +4,7 @@ import { Fragment, useMemo, useState } from "react";
 import type { LineItem, PaymentType, Purchase, PurchaseInput, ShopDB } from "@/lib/shop";
 import { fmtDate, fmtRs, todayStr } from "@/lib/shop";
 import { Badge, btnDanger, btnGhost, btnPrimary, btnSecondary, EmptyState, Field, inputCls, Modal, SearchBar, TableWrap, tdCls, thCls } from "./ui";
+import { paymentLabel, useLang } from "@/lib/i18n";
 
 export default function PurchaseView({
   db,
@@ -16,6 +17,7 @@ export default function PurchaseView({
   onDeletePurchase: (id: string) => void;
   onPaySupplier: (supplierId: string, amount: number) => void;
 }) {
+  const { t } = useLang();
   const [showForm, setShowForm] = useState(false);
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -70,7 +72,7 @@ export default function PurchaseView({
       paid,
       paymentType,
     });
-    setSavedMsg(`✅ Purchase ${pur.invoice} save — stock update ho gaya (${fmtRs(pur.total)})`);
+    setSavedMsg(`✅ ${t("pur.saved", { invoice: pur.invoice, total: fmtRs(pur.total) })}`);
     resetForm();
     setShowForm(false);
     setTimeout(() => setSavedMsg(""), 4000);
@@ -89,11 +91,11 @@ export default function PurchaseView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Purchase 🚚</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Supplier se saman khareedo — stock auto badhega</p>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("pur.title")}</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("pur.subtitle")}</p>
         </div>
         <button onClick={() => setShowForm((v) => !v)} className={btnPrimary}>
-          {showForm ? "Form Band Karo" : "+ Nayi Purchase"}
+          {showForm ? t("common.closeForm") : t("pur.newBtn")}
         </button>
       </div>
 
@@ -106,41 +108,41 @@ export default function PurchaseView({
       {showForm && (
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 sm:p-5">
           <div className="grid gap-3 sm:grid-cols-3">
-            <Field label="Date">
+            <Field label={t("common.date")}>
               <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
             </Field>
-            <Field label="Supplier">
+            <Field label={t("pur.supplier")}>
               <select value={supplierId} onChange={(e) => { setSupplierId(e.target.value); if (!e.target.value) setPaymentType("Cash"); }} className={inputCls}>
-                <option value="">Cash Purchase (bina supplier)</option>
+                <option value="">{t("pur.cashOpt")}</option>
                 {db.suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}{s.company ? ` — ${s.company}` : ""}</option>)}
               </select>
             </Field>
-            <Field label="Payment">
+            <Field label={t("sale.payment")}>
               <div className="flex overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-700">
-                {(["Cash", "Udhaar", "Partial"] as PaymentType[]).map((t) => (
+                {(["Cash", "Udhaar", "Partial"] as PaymentType[]).map((pt) => (
                   <button
-                    key={t} type="button"
-                    disabled={noSupplier && t !== "Cash"}
-                    onClick={() => setPaymentType(t)}
-                    className={`flex-1 px-2 py-2 text-sm font-semibold transition ${paymentType === t ? "bg-emerald-600 text-white" : "bg-white text-zinc-600 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300"} disabled:opacity-40`}
+                    key={pt} type="button"
+                    disabled={noSupplier && pt !== "Cash"}
+                    onClick={() => setPaymentType(pt)}
+                    className={`flex-1 px-2 py-2 text-sm font-semibold transition ${paymentType === pt ? "bg-emerald-600 text-white" : "bg-white text-zinc-600 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300"} disabled:opacity-40`}
                   >
-                    {t}
+                    {paymentLabel(t, pt)}
                   </button>
                 ))}
               </div>
-              {noSupplier && <p className="mt-1 text-[11px] text-zinc-500">Udhaar khareed ke liye supplier select karo</p>}
+              {noSupplier && <p className="mt-1 text-[11px] text-zinc-500">{t("pur.udhaarNeedSupplier")}</p>}
             </Field>
           </div>
 
           <div className="mt-4">
-            <p className="mb-2 text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">Saman Add Karo (click karo)</p>
+            <p className="mb-2 text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{t("sale.pickProducts")}</p>
             <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-800 dark:bg-zinc-900/50">
-              {db.products.length === 0 && <p className="p-2 text-sm text-zinc-500">Pehle Products mein saman add karo.</p>}
+              {db.products.length === 0 && <p className="p-2 text-sm text-zinc-500">{t("sale.noProductsYet")}</p>}
               {[...db.products].sort((a, b) => a.name.localeCompare(b.name)).map((p) => (
                 <button key={p.id} type="button" onClick={() => addProduct(p.id)}
                   className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-left text-xs transition hover:border-emerald-400 hover:bg-emerald-50 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:bg-emerald-900/20">
                   <span className="font-semibold text-zinc-800 dark:text-zinc-100">{p.name}</span>{" "}
-                  <span className="text-zinc-500 dark:text-zinc-400">• stock {p.stock} • cost {fmtRs(p.purchasePrice)}</span>
+                  <span className="text-zinc-500 dark:text-zinc-400">• {t("common.stock")} {p.stock} • {t("pur.costWord")} {fmtRs(p.purchasePrice)}</span>
                 </button>
               ))}
             </div>
@@ -151,10 +153,10 @@ export default function PurchaseView({
               <table className="w-full min-w-[520px] text-sm">
                 <thead>
                   <tr className="text-left text-xs text-zinc-500 uppercase dark:text-zinc-400">
-                    <th className="pb-2 pr-2 font-bold">Saman</th>
-                    <th className="w-24 pb-2 pr-2 font-bold">Qty</th>
-                    <th className="w-32 pb-2 pr-2 font-bold">Purchase Rate</th>
-                    <th className="w-28 pb-2 pr-2 font-bold">Amount</th>
+                    <th className="pb-2 pr-2 font-bold">{t("sale.thItem")}</th>
+                    <th className="w-24 pb-2 pr-2 font-bold">{t("sale.thQty")}</th>
+                    <th className="w-32 pb-2 pr-2 font-bold">{t("pur.thPurchaseRate")}</th>
+                    <th className="w-28 pb-2 pr-2 font-bold">{t("sale.thAmount")}</th>
                     <th className="pb-2 font-bold" />
                   </tr>
                 </thead>
@@ -174,51 +176,51 @@ export default function PurchaseView({
                   ))}
                 </tbody>
               </table>
-              <p className="mt-1 text-xs text-zinc-500">Note: purchase rate save karne par product ki nayi cost price ban jayegi.</p>
+              <p className="mt-1 text-xs text-zinc-500">{t("pur.rateNote")}</p>
             </div>
           ) : (
-            <p className="mt-4 rounded-lg bg-zinc-50 px-3 py-3 text-sm text-zinc-500 dark:bg-zinc-800/50">Upar se product click karke purchase mein add karo.</p>
+            <p className="mt-4 rounded-lg bg-zinc-50 px-3 py-3 text-sm text-zinc-500 dark:bg-zinc-800/50">{t("pur.clickHint")}</p>
           )}
 
           <div className="mt-4 flex flex-col gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-800 sm:flex-row sm:items-end sm:justify-between">
             <div className="w-full max-w-xs">
               {paymentType === "Partial" && (
-                <Field label="Abhi Diya (Rs.)">
+                <Field label={t("sale.paidNow")}>
                   <input type="number" min={0} value={paidInput} onChange={(e) => setPaidInput(e.target.value)} placeholder="0" className={inputCls} />
                 </Field>
               )}
             </div>
             <div className="text-sm sm:text-right">
-              <p className="text-xl font-bold text-zinc-900 dark:text-zinc-50">Total: {fmtRs(total)}</p>
+              <p className="text-xl font-bold text-zinc-900 dark:text-zinc-50">{t("common.total")}: {fmtRs(total)}</p>
               <p className="text-zinc-600 dark:text-zinc-300">
-                {paymentType === "Cash" ? `Cash diya: ${fmtRs(total)}` : paymentType === "Udhaar" ? `Poora supplier ko dena: ${fmtRs(total)}` : `Abhi diya: ${fmtRs(paid)} • Baqi dena: ${fmtRs(total - paid)}`}
+                {paymentType === "Cash" ? t("pur.cashPaid", { total: fmtRs(total) }) : paymentType === "Udhaar" ? t("pur.fullUdhaar", { total: fmtRs(total) }) : t("pur.partialNote", { paid: fmtRs(paid), left: fmtRs(total - paid) })}
               </p>
             </div>
           </div>
 
           <div className="mt-4 flex justify-end gap-2">
-            <button onClick={() => { resetForm(); setShowForm(false); }} className={btnSecondary}>Cancel</button>
-            <button onClick={save} disabled={items.length === 0 || (noSupplier && paymentType !== "Cash")} className={btnPrimary}>Purchase Save Karo ✓</button>
+            <button onClick={() => { resetForm(); setShowForm(false); }} className={btnSecondary}>{t("common.cancel")}</button>
+            <button onClick={save} disabled={items.length === 0 || (noSupplier && paymentType !== "Cash")} className={btnPrimary}>{t("pur.saveBtn")}</button>
           </div>
         </div>
       )}
 
-      <SearchBar value={search} onChange={setSearch} placeholder="Invoice ya supplier search karo..." />
+      <SearchBar value={search} onChange={setSearch} placeholder={t("pur.searchPh")} />
 
       {filtered.length === 0 ? (
-        <EmptyState title="Koi purchase record nahi mili" hint="+ Nayi Purchase par click karke pehli khareedari save karo." />
+        <EmptyState title={t("pur.emptyTitle")} hint={t("pur.emptyHint")} />
       ) : (
         <TableWrap>
           <thead>
             <tr>
-              <th className={thCls}>Invoice</th>
-              <th className={thCls}>Date</th>
-              <th className={thCls}>Supplier</th>
-              <th className={thCls}>Total</th>
-              <th className={thCls}>Diya (Paid)</th>
-              <th className={thCls}>Baqi Dena</th>
-              <th className={thCls}>Payment</th>
-              <th className={thCls}>Action</th>
+              <th className={thCls}>{t("sale.thInvoice")}</th>
+              <th className={thCls}>{t("common.date")}</th>
+              <th className={thCls}>{t("pur.supplier")}</th>
+              <th className={thCls}>{t("common.total")}</th>
+              <th className={thCls}>{t("pur.thPaidGiven")}</th>
+              <th className={thCls}>{t("pur.thRemainingPayable")}</th>
+              <th className={thCls}>{t("sale.payment")}</th>
+              <th className={thCls}>{t("common.action")}</th>
             </tr>
           </thead>
           <tbody>
@@ -235,10 +237,10 @@ export default function PurchaseView({
                   <td className={tdCls}><b>{fmtRs(p.total)}</b></td>
                   <td className={tdCls}>{fmtRs(p.paid)}</td>
                   <td className={tdCls}>{p.total - p.paid > 0 ? <span className="font-semibold text-red-500">{fmtRs(p.total - p.paid)}</span> : "—"}</td>
-                  <td className={tdCls}><Badge tone={p.paymentType === "Cash" ? "green" : p.paymentType === "Udhaar" ? "amber" : "blue"}>{p.paymentType}</Badge></td>
+                  <td className={tdCls}><Badge tone={p.paymentType === "Cash" ? "green" : p.paymentType === "Udhaar" ? "amber" : "blue"}>{paymentLabel(t, p.paymentType)}</Badge></td>
                   <td className={tdCls}>
                     {p.supplierId && p.total - p.paid > 0 && (
-                      <button onClick={() => { setPayFor(p); setPayAmount(String(p.total - p.paid)); }} className={btnGhost}>💸 Dena Do</button>
+                      <button onClick={() => { setPayFor(p); setPayAmount(String(p.total - p.paid)); }} className={btnGhost}>💸 {t("pur.payBtn")}</button>
                     )}
                     <button onClick={() => setConfirmDelete(p)} className={`${btnGhost} hover:!text-red-600`}>🗑️</button>
                   </td>
@@ -259,13 +261,13 @@ export default function PurchaseView({
       )}
 
       {payFor && (
-        <Modal title="Supplier Ko Dena Do" onClose={() => setPayFor(null)}
-          footer={<><button onClick={() => setPayFor(null)} className={btnSecondary}>Cancel</button><button onClick={doPay} disabled={!(Number(payAmount) > 0)} className={btnPrimary}>Payment Jama Karo</button></>}>
+        <Modal title={t("pur.payTitle")} onClose={() => setPayFor(null)}
+          footer={<><button onClick={() => setPayFor(null)} className={btnSecondary}>{t("common.cancel")}</button><button onClick={doPay} disabled={!(Number(payAmount) > 0)} className={btnPrimary}>{t("pur.payConfirm")}</button></>}>
           <div className="space-y-3">
             <p className="text-sm text-zinc-600 dark:text-zinc-300">
-              <b>{payFor.supplierName}</b> ko dena baki: <b className="text-red-500">{fmtRs(payFor.total - payFor.paid)}</b> (is invoice par)
+              {t("pur.payLeft", { name: payFor.supplierName, left: fmtRs(payFor.total - payFor.paid) })}
             </p>
-            <Field label="Kitne Paise Diye? (Rs.)">
+            <Field label={t("pur.payAmountLabel")}>
               <input autoFocus type="number" min={0} value={payAmount} onChange={(e) => setPayAmount(e.target.value)} className={inputCls} />
             </Field>
           </div>
@@ -273,10 +275,10 @@ export default function PurchaseView({
       )}
 
       {confirmDelete && (
-        <Modal title="Purchase Delete Karo?" onClose={() => setConfirmDelete(null)}
-          footer={<><button onClick={() => setConfirmDelete(null)} className={btnSecondary}>Nahi</button><button onClick={() => { onDeletePurchase(confirmDelete.id); setConfirmDelete(null); }} className={btnDanger}>Haan, Delete Karo</button></>}>
+        <Modal title={t("pur.deleteTitle")} onClose={() => setConfirmDelete(null)}
+          footer={<><button onClick={() => setConfirmDelete(null)} className={btnSecondary}>{t("common.no")}</button><button onClick={() => { onDeletePurchase(confirmDelete.id); setConfirmDelete(null); }} className={btnDanger}>{t("common.yesDelete")}</button></>}>
           <p className="text-sm text-zinc-600 dark:text-zinc-300">
-            Purchase <b>{confirmDelete.invoice}</b> ({fmtRs(confirmDelete.total)}) delete ho jayegi aur stock wapas kam ho jayega.
+            {t("pur.deleteBody", { invoice: confirmDelete.invoice, total: fmtRs(confirmDelete.total) })}
           </p>
         </Modal>
       )}

@@ -24,3 +24,14 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Urdu (Nastaliq) mode */
+.lang-ur {
+  font-family: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
+}
+.lang-ur input,
+.lang-ur select,
+.lang-ur textarea,
+.lang-ur button {
+  font-family: inherit;
+}

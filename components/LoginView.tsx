@@ -4,9 +4,11 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { ShopUser } from "@/lib/auth";
 import { createUser, DEFAULT_PASSWORD, DEFAULT_USERNAME, findUser, usernameTaken } from "@/lib/auth";
+import { LanguageToggle, useLang } from "@/lib/i18n";
 import { btnPrimary, btnSecondary, Field, inputCls } from "./ui";
 
 export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => void }) {
+  const { t } = useLang();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [displayName, setDisplayName] = useState("");
   const [username, setUsername] = useState("");
@@ -25,12 +27,12 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
     e.preventDefault();
     setError("");
     if (!username.trim() || !password) {
-      setError("Username aur password dono lazmi hain.");
+      setError(t("login.errRequired"));
       return;
     }
     const user = findUser(username, password);
     if (!user) {
-      setError("Galat username ya password. Dobara try karo.");
+      setError(t("login.errWrong"));
       return;
     }
     onLogin(user);
@@ -42,15 +44,15 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
     const name = displayName.trim();
     const uname = username.trim();
     if (!name || !uname || !password) {
-      setError("Naam, username aur password — teeno lazmi hain.");
+      setError(t("login.errAllRequired"));
       return;
     }
     if (password.length < 4) {
-      setError("Password kam az kam 4 character ka rakho.");
+      setError(t("login.errShort"));
       return;
     }
     if (usernameTaken(uname)) {
-      setError("Ye username pehle se mojud hai — doosra username try karo.");
+      setError(t("login.errTaken"));
       return;
     }
     const user = createUser(name, uname, password);
@@ -61,7 +63,7 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
     setUsername(DEFAULT_USERNAME);
     setPassword(DEFAULT_PASSWORD);
     setError("");
-    setNotice("Demo account bhar diya hai — ab Login button dabao.");
+    setNotice(t("login.demoFilled"));
   }
 
   return (
@@ -72,7 +74,10 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
           <h1 className="mt-3 text-3xl font-black text-white">
             My<span className="text-emerald-400">Shop</span>
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">Dukaan ka saara hisaab — ek jagah</p>
+          <p className="mt-1 text-sm text-zinc-400">{t("login.subtitle")}</p>
+          <div className="mt-4 flex justify-center">
+            <LanguageToggle />
+          </div>
         </div>
 
         <div className="rounded-2xl bg-white p-5 shadow-2xl dark:bg-zinc-900 sm:p-6">
@@ -82,14 +87,14 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
               onClick={() => switchMode("login")}
               className={`rounded-lg py-2 text-sm font-bold transition ${mode === "login" ? "bg-emerald-600 text-white shadow" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"}`}
             >
-              🔐 Login
+              🔐 {t("login.tabLogin")}
             </button>
             <button
               type="button"
               onClick={() => switchMode("register")}
               className={`rounded-lg py-2 text-sm font-bold transition ${mode === "register" ? "bg-emerald-600 text-white shadow" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"}`}
             >
-              ➕ Naya Account
+              ➕ {t("login.tabRegister")}
             </button>
           </div>
 
@@ -106,28 +111,28 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
 
           <form onSubmit={mode === "login" ? handleLogin : handleRegister} className="space-y-3">
             {mode === "register" && (
-              <Field label="Aapka Naam / Dukaan Ka Naam">
+              <Field label={t("login.nameLabel")}>
                 <input
                   autoFocus
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Misal: Kamran — Kamran General Store"
+                  placeholder={t("login.namePh")}
                   className={inputCls}
                   autoComplete="name"
                 />
               </Field>
             )}
-            <Field label="Username">
+            <Field label={t("login.username")}>
               <input
                 autoFocus={mode === "login"}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="Misal: admin"
+                placeholder={t("login.usernamePh")}
                 className={inputCls}
                 autoComplete="username"
               />
             </Field>
-            <Field label="Password">
+            <Field label={t("login.password")}>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -142,34 +147,32 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
                   onClick={() => setShowPassword((v) => !v)}
                   className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-bold text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 >
-                  {showPassword ? "Chhupao" : "Dikhao"}
+                  {showPassword ? t("login.hide") : t("login.show")}
                 </button>
               </div>
             </Field>
 
             <button type="submit" className={`${btnPrimary} w-full !py-2.5 !text-base`}>
-              {mode === "login" ? "🔐 Login Karo" : "➕ Account Bana Kar Login Karo"}
+              {mode === "login" ? <>🔐 {t("login.btnLogin")}</> : <>➕ {t("login.btnRegister")}</>}
             </button>
           </form>
 
           {mode === "login" && (
             <div className="mt-4 rounded-xl border border-dashed border-zinc-300 bg-zinc-50 px-4 py-3 text-center dark:border-zinc-700 dark:bg-zinc-800/50">
-              <p className="text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">Pehli dafa? Demo Account</p>
+              <p className="text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{t("login.demoTitle")}</p>
               <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-200">
-                Username: <b>{DEFAULT_USERNAME}</b> • Password: <b>{DEFAULT_PASSWORD}</b>
+                {t("login.username")}: <b>{DEFAULT_USERNAME}</b> • {t("login.password")}: <b>{DEFAULT_PASSWORD}</b>
               </p>
               <button type="button" onClick={fillDemo} className={`${btnSecondary} mt-2 !py-1.5 !text-xs`}>
-                Demo Account Bhar Do
+                {t("login.demoFill")}
               </button>
-              <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-                Apna account banane ke liye upar &quot;Naya Account&quot; par click karo.
-              </p>
+              <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">{t("login.demoHint")}</p>
             </div>
           )}
         </div>
 
         <p className="mt-4 text-center text-xs text-zinc-500">
-          Login ke baad hi dashboard khulta hai — Logout sidebar mein neechay hai.
+          {t("login.footerNote")}
         </p>
       </div>
     </div>

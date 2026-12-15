@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Customer, ShopDB, Supplier } from "@/lib/shop";
 import { customerBalance, fmtRs, supplierBalance } from "@/lib/shop";
 import { Badge, btnDanger, btnGhost, btnPrimary, btnSecondary, EmptyState, Field, inputCls, Modal, SearchBar, TableWrap, tdCls, thCls } from "./ui";
+import { useLang } from "@/lib/i18n";
 
 // ---------------- Customers ----------------
 
@@ -20,6 +21,7 @@ export function CustomersView({
   onDelete: (id: string) => void;
   onOpenKhata: (customerId: string) => void;
 }) {
+  const { t } = useLang();
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<Customer | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -43,18 +45,18 @@ export function CustomersView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Customers 👥</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Gahak — naam, number aur udhaar balance</p>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("cust.title")}</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("cust.subtitle")}</p>
         </div>
-        <button onClick={openAdd} className={btnPrimary}>+ Naya Customer</button>
+        <button onClick={openAdd} className={btnPrimary}>{t("cust.new")}</button>
       </div>
-      <SearchBar value={search} onChange={setSearch} placeholder="Naam ya number search karo..." />
+      <SearchBar value={search} onChange={setSearch} placeholder={t("cust.searchPh")} />
 
       {filtered.length === 0 ? (
-        <EmptyState title="Koi customer nahi mila" hint="'+ Naya Customer' se pehla gahak add karo." />
+        <EmptyState title={t("cust.emptyTitle")} hint={t("cust.emptyHint")} />
       ) : (
         <TableWrap>
-          <thead><tr><th className={thCls}>Naam</th><th className={thCls}>Phone</th><th className={thCls}>Address</th><th className={thCls}>Udhaar Balance</th><th className={thCls}>Action</th></tr></thead>
+          <thead><tr><th className={thCls}>{t("common.name")}</th><th className={thCls}>{t("common.phone")}</th><th className={thCls}>{t("cust.thAddress")}</th><th className={thCls}>{t("cust.thBalance")}</th><th className={thCls}>{t("common.action")}</th></tr></thead>
           <tbody>
             {filtered.map((c) => {
               const bal = customerBalance(db, c.id);
@@ -64,11 +66,11 @@ export function CustomersView({
                   <td className={tdCls}>{c.phone ? <a href={`tel:${c.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{c.phone}</a> : "—"}</td>
                   <td className={tdCls}>{c.address || "—"}</td>
                   <td className={tdCls}>
-                    {bal > 0 ? <Badge tone="amber">{fmtRs(bal)} lena</Badge> : bal < 0 ? <Badge tone="blue">{fmtRs(-bal)} zyada jama</Badge> : <Badge tone="green">Settled ✓</Badge>}
+                    {bal > 0 ? <Badge tone="amber">{t("cust.lenaAmt", { amount: fmtRs(bal) })}</Badge> : bal < 0 ? <Badge tone="blue">{t("cust.zyadaAmt", { amount: fmtRs(-bal) })}</Badge> : <Badge tone="green">{t("cust.settled")}</Badge>}
                   </td>
                   <td className={tdCls}>
-                    <button onClick={() => onOpenKhata(c.id)} className={btnGhost}>📒 Khata</button>
-                    <button onClick={() => openEdit(c)} className={btnGhost}>✏️ Edit</button>
+                    <button onClick={() => onOpenKhata(c.id)} className={btnGhost}>{t("cust.khataBtn")}</button>
+                    <button onClick={() => openEdit(c)} className={btnGhost}>✏️ {t("common.edit")}</button>
                     <button onClick={() => setConfirmDelete(c)} className={`${btnGhost} hover:!text-red-600`}>🗑️</button>
                   </td>
                 </tr>
@@ -79,19 +81,19 @@ export function CustomersView({
       )}
 
       {showForm && (
-        <Modal title={editing ? "Customer Edit Karo" : "Naya Customer Add Karo"} onClose={() => setShowForm(false)}
-          footer={<><button onClick={() => setShowForm(false)} className={btnSecondary}>Cancel</button><button onClick={save} disabled={!form.name.trim()} className={btnPrimary}>Save Karo</button></>}>
+        <Modal title={editing ? t("cust.formEdit") : t("cust.formNew")} onClose={() => setShowForm(false)}
+          footer={<><button onClick={() => setShowForm(false)} className={btnSecondary}>{t("common.cancel")}</button><button onClick={save} disabled={!form.name.trim()} className={btnPrimary}>{t("common.save")}</button></>}>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Naam *" span2><input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Misal: Ahmed Khan" className={inputCls} /></Field>
-            <Field label="Phone Number"><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="0300-1234567" className={inputCls} /></Field>
-            <Field label="Address"><input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder="Mohalla / Gali" className={inputCls} /></Field>
+            <Field label={`${t("common.name")} *`} span2><input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t("cust.namePh")} className={inputCls} /></Field>
+            <Field label={t("common.phoneNumber")}><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="0300-1234567" className={inputCls} /></Field>
+            <Field label={t("cust.thAddress")}><input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder={t("cust.addressPh")} className={inputCls} /></Field>
           </div>
         </Modal>
       )}
       {confirmDelete && (
-        <Modal title="Customer Delete?" onClose={() => setConfirmDelete(null)}
-          footer={<><button onClick={() => setConfirmDelete(null)} className={btnSecondary}>Nahi</button><button onClick={() => { onDelete(confirmDelete.id); setConfirmDelete(null); }} className={btnDanger}>Haan, Delete Karo</button></>}>
-          <p className="text-sm text-zinc-600 dark:text-zinc-300"><b>{confirmDelete.name}</b> delete ho jayega. Agar iska udhaar baki hai to pehle khata clear karo.</p>
+        <Modal title={t("cust.deleteTitle")} onClose={() => setConfirmDelete(null)}
+          footer={<><button onClick={() => setConfirmDelete(null)} className={btnSecondary}>{t("common.no")}</button><button onClick={() => { onDelete(confirmDelete.id); setConfirmDelete(null); }} className={btnDanger}>{t("common.yesDelete")}</button></>}>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">{t("cust.deleteBody", { name: confirmDelete.name })}</p>
         </Modal>
       )}
     </div>
@@ -111,6 +113,7 @@ export function SuppliersView({
   onUpdate: (id: string, s: Omit<Supplier, "id">) => void;
   onDelete: (id: string) => void;
 }) {
+  const { t } = useLang();
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<Supplier | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -134,18 +137,18 @@ export function SuppliersView({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Suppliers 🚚</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Jahan se saman khareedte ho — wholesale walay</p>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("sup.title")}</h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("sup.subtitle")}</p>
         </div>
-        <button onClick={openAdd} className={btnPrimary}>+ Naya Supplier</button>
+        <button onClick={openAdd} className={btnPrimary}>{t("sup.new")}</button>
       </div>
-      <SearchBar value={search} onChange={setSearch} placeholder="Naam, company ya number search karo..." />
+      <SearchBar value={search} onChange={setSearch} placeholder={t("sup.searchPh")} />
 
       {filtered.length === 0 ? (
-        <EmptyState title="Koi supplier nahi mila" hint="'+ Naya Supplier' se pehla supplier add karo." />
+        <EmptyState title={t("sup.emptyTitle")} hint={t("sup.emptyHint")} />
       ) : (
         <TableWrap>
-          <thead><tr><th className={thCls}>Naam</th><th className={thCls}>Company</th><th className={thCls}>Phone</th><th className={thCls}>Dena Baki</th><th className={thCls}>Action</th></tr></thead>
+          <thead><tr><th className={thCls}>{t("common.name")}</th><th className={thCls}>{t("sup.thCompany")}</th><th className={thCls}>{t("common.phone")}</th><th className={thCls}>{t("sup.thPayable")}</th><th className={thCls}>{t("common.action")}</th></tr></thead>
           <tbody>
             {filtered.map((s) => {
               const bal = supplierBalance(db, s.id);
@@ -154,10 +157,10 @@ export function SuppliersView({
                   <td className={tdCls}><p className="font-semibold text-zinc-900 dark:text-zinc-100">{s.name}</p></td>
                   <td className={tdCls}>{s.company || "—"}</td>
                   <td className={tdCls}>{s.phone ? <a href={`tel:${s.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{s.phone}</a> : "—"}</td>
-                  <td className={tdCls}>{bal > 0 ? <Badge tone="red">{fmtRs(bal)} dena</Badge> : <Badge tone="green">Settled ✓</Badge>}</td>
+                  <td className={tdCls}>{bal > 0 ? <Badge tone="red">{t("sup.denaAmt", { amount: fmtRs(bal) })}</Badge> : <Badge tone="green">{t("cust.settled")}</Badge>}</td>
                   <td className={tdCls}>
-                    <button onClick={() => openEdit(s)} className={btnGhost}>✏️ Edit</button>
-                    <button onClick={() => setConfirmDelete(s)} className={`${btnGhost} hover:!text-red-600`}>🗑️ Delete</button>
+                    <button onClick={() => openEdit(s)} className={btnGhost}>✏️ {t("common.edit")}</button>
+                    <button onClick={() => setConfirmDelete(s)} className={`${btnGhost} hover:!text-red-600`}>🗑️ {t("common.delete")}</button>
                   </td>
                 </tr>
               );
@@ -167,19 +170,19 @@ export function SuppliersView({
       )}
 
       {showForm && (
-        <Modal title={editing ? "Supplier Edit Karo" : "Naya Supplier Add Karo"} onClose={() => setShowForm(false)}
-          footer={<><button onClick={() => setShowForm(false)} className={btnSecondary}>Cancel</button><button onClick={save} disabled={!form.name.trim()} className={btnPrimary}>Save Karo</button></>}>
+        <Modal title={editing ? t("sup.formEdit") : t("sup.formNew")} onClose={() => setShowForm(false)}
+          footer={<><button onClick={() => setShowForm(false)} className={btnSecondary}>{t("common.cancel")}</button><button onClick={save} disabled={!form.name.trim()} className={btnPrimary}>{t("common.save")}</button></>}>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Naam *" span2><input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Misal: Shahid Traders" className={inputCls} /></Field>
-            <Field label="Company / Dukaan"><input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder="Wholesale naam" className={inputCls} /></Field>
-            <Field label="Phone Number"><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="0300-1234567" className={inputCls} /></Field>
+            <Field label={`${t("common.name")} *`} span2><input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t("sup.namePh")} className={inputCls} /></Field>
+            <Field label={t("sup.company")}><input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder={t("sup.companyPh")} className={inputCls} /></Field>
+            <Field label={t("common.phoneNumber")}><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="0300-1234567" className={inputCls} /></Field>
           </div>
         </Modal>
       )}
       {confirmDelete && (
-        <Modal title="Supplier Delete?" onClose={() => setConfirmDelete(null)}
-          footer={<><button onClick={() => setConfirmDelete(null)} className={btnSecondary}>Nahi</button><button onClick={() => { onDelete(confirmDelete.id); setConfirmDelete(null); }} className={btnDanger}>Haan, Delete Karo</button></>}>
-          <p className="text-sm text-zinc-600 dark:text-zinc-300"><b>{confirmDelete.name}</b> delete ho jayega.</p>
+        <Modal title={t("sup.deleteTitle")} onClose={() => setConfirmDelete(null)}
+          footer={<><button onClick={() => setConfirmDelete(null)} className={btnSecondary}>{t("common.no")}</button><button onClick={() => { onDelete(confirmDelete.id); setConfirmDelete(null); }} className={btnDanger}>{t("common.yesDelete")}</button></>}>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">{t("sup.deleteBody", { name: confirmDelete.name })}</p>
         </Modal>
       )}
     </div>

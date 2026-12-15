@@ -5,6 +5,7 @@ import type { Customer, Expense, LedgerInput, Product, Purchase, PurchaseInput, 
 import { customerBalance, emptyDB, fmtDate, seedDB, STORAGE_KEY, supplierBalance, todayStr, uid } from "@/lib/shop";
 import type { Session, ShopUser } from "@/lib/auth";
 import { clearSession, loadSession, saveSession } from "@/lib/auth";
+import { LangContext, LanguageToggle, useLangState } from "@/lib/i18n";
 import LoginView from "./LoginView";
 import DashboardView from "./DashboardView";
 import ProductsView from "./ProductsView";
@@ -16,15 +17,15 @@ import KharchaView from "./KharchaView";
 
 type Section = "dashboard" | "sales" | "purchase" | "products" | "customers" | "suppliers" | "udhaar" | "kharcha";
 
-const NAV: { id: Section; label: string; urdu: string; icon: string }[] = [
-  { id: "dashboard", label: "Dashboard", urdu: "ڈیش بورڈ", icon: "📊" },
-  { id: "sales", label: "Sale", urdu: "فروخت", icon: "🧾" },
-  { id: "purchase", label: "Purchase", urdu: "خریداری", icon: "🚚" },
-  { id: "products", label: "Products", urdu: "سامان", icon: "📦" },
-  { id: "customers", label: "Customers", urdu: "گاہک", icon: "👥" },
-  { id: "suppliers", label: "Suppliers", urdu: "سپلائر", icon: "🏭" },
-  { id: "udhaar", label: "Udhaar Khata", urdu: "ادھار کھاتہ", icon: "📒" },
-  { id: "kharcha", label: "Kharcha", urdu: "خرچہ", icon: "💸" },
+const NAV: { id: Section; icon: string }[] = [
+  { id: "dashboard", icon: "📊" },
+  { id: "sales", icon: "🧾" },
+  { id: "purchase", icon: "🚚" },
+  { id: "products", icon: "📦" },
+  { id: "customers", icon: "👥" },
+  { id: "suppliers", icon: "🏭" },
+  { id: "udhaar", icon: "📒" },
+  { id: "kharcha", icon: "💸" },
 ];
 
 function loadInitialDB(): ShopDB {
@@ -44,6 +45,8 @@ function loadInitialDB(): ShopDB {
 
 export default function ShopApp() {
   const [db, setDb] = useState<ShopDB>(loadInitialDB);
+  const langCtx = useLangState();
+  const { lang, t } = langCtx;
   const [session, setSession] = useState<Session | null>(loadSession);
   const [section, setSection] = useState<Section>("dashboard");
   const [khataTarget, setKhataTarget] = useState<{ id: string; nonce: number } | null>(null);
@@ -228,7 +231,13 @@ export default function ShopApp() {
   }
 
   if (!session) {
-    return <LoginView onLogin={handleLogin} />;
+    return (
+      <LangContext.Provider value={langCtx}>
+        <div dir={lang === "ur" ? "rtl" : "ltr"} className={lang === "ur" ? "lang-ur" : undefined}>
+          <LoginView onLogin={handleLogin} />
+        </div>
+      </LangContext.Provider>
+    );
   }
 
   const udhaarTotal = db.customers.reduce((s, c) => s + Math.max(0, customerBalance(db, c.id)), 0);
@@ -241,7 +250,11 @@ export default function ShopApp() {
   }
 
   return (
-    <div className="min-h-dvh bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <LangContext.Provider value={langCtx}>
+    <div
+      dir={lang === "ur" ? "rtl" : "ltr"}
+      className={`min-h-dvh bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 ${lang === "ur" ? "lang-ur" : ""}`}
+    >
       <div className="flex">
         {/* Sidebar — desktop */}
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-zinc-950 text-zinc-200 lg:flex">
@@ -249,7 +262,8 @@ export default function ShopApp() {
             <p className="text-xl font-black tracking-tight text-white">
               My<span className="text-emerald-400">Shop</span> <span aria-hidden>🏪</span>
             </p>
-            <p className="mt-0.5 text-xs text-zinc-400">Dukaan ka saara hisaab — ek jagah</p>
+            <p className="mt-0.5 text-xs text-zinc-400">{t("app.tagline")}</p>
+            <LanguageToggle className="mt-3 !border-zinc-700 !bg-zinc-900" />
           </div>
           <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
             {NAV.map((n) => (
@@ -261,9 +275,7 @@ export default function ShopApp() {
                 }`}
               >
                 <span className="text-base">{n.icon}</span>
-                <span className="flex-1">
-                  {n.label} <span className={`text-[11px] font-normal ${section === n.id ? "text-emerald-100" : "text-zinc-500"}`}>{n.urdu}</span>
-                </span>
+                <span className="flex-1">{t(`nav.${n.id}`)}</span>
                 {badgeFor(n.id) && (
                   <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${n.id === "products" ? "bg-red-500 text-white" : "bg-amber-400 text-zinc-900"}`}>
                     {badgeFor(n.id)}
@@ -286,15 +298,15 @@ export default function ShopApp() {
               onClick={handleLogout}
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm font-bold text-red-400 transition hover:bg-red-500/20"
             >
-              🚪 Logout
+              🚪 {t("app.logout")}
             </button>
             <p className="mt-3 text-xs text-zinc-400">
-              {fmtDate(todayStr())} • {db.products.length} products • {db.sales.length} sales
+              {fmtDate(todayStr())} • {db.products.length} {t("dash.productsWord")} • {db.sales.length} {t("nav.sales")}
             </p>
             <button onClick={() => setConfirmReset(true)} className="mt-2 text-xs font-semibold text-zinc-500 transition hover:text-red-400">
-              ↺ Data Reset (sample / khali)
+              ↺ {t("app.reset")}
             </button>
-            <p className="mt-1 text-[11px] text-zinc-600">Data is computer mein save hota hai (localStorage)</p>
+            <p className="mt-1 text-[11px] text-zinc-600">{t("app.dataSaved")}</p>
           </div>
         </aside>
 
@@ -307,13 +319,14 @@ export default function ShopApp() {
                 My<span className="text-emerald-600 dark:text-emerald-400">Shop</span> 🏪
               </p>
               <div className="flex items-center gap-2">
+                <LanguageToggle />
                 <span className="hidden text-xs text-zinc-500 sm:block dark:text-zinc-400">{fmtDate(todayStr())}</span>
                 <button
                   onClick={handleLogout}
                   className="flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 transition hover:bg-red-100 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300"
                   title={`Logout (${session.displayName})`}
                 >
-                  🚪 Logout
+                  🚪 {t("app.logout")}
                 </button>
               </div>
             </div>
@@ -326,7 +339,7 @@ export default function ShopApp() {
                     section === n.id ? "bg-emerald-600 text-white" : "border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                   }`}
                 >
-                  {n.icon} {n.label}
+                  {n.icon} {t(`nav.${n.id}`)}
                   {badgeFor(n.id) && <span className={`rounded-full px-1 text-[9px] ${n.id === "products" ? "bg-red-500 text-white" : "bg-amber-400 text-zinc-900"}`}>{badgeFor(n.id)}</span>}
                 </button>
               ))}
@@ -348,7 +361,7 @@ export default function ShopApp() {
             {section === "kharcha" && <KharchaView db={db} onAdd={addExpense} onUpdate={updateExpense} onDelete={deleteExpense} />}
 
             <p className="mt-8 text-center text-xs text-zinc-400 dark:text-zinc-500 lg:hidden">
-              <button onClick={() => setConfirmReset(true)} className="font-semibold hover:text-red-500">↺ Data Reset</button> • MyShop
+              <button onClick={() => setConfirmReset(true)} className="font-semibold hover:text-red-500">↺ {t("app.reset")}</button> • MyShop
             </p>
           </div>
         </main>
@@ -358,24 +371,23 @@ export default function ShopApp() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/50" onClick={() => setConfirmReset(false)} />
           <div className="relative w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl dark:bg-zinc-900">
-            <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">Data Reset Karo?</h3>
-            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
-              Saara maujooda data (products, sales, udhaar, kharcha) delete ho jayega. Konsa option chahiye?
-            </p>
+            <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">{t("app.resetTitle")}</h3>
+            <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{t("app.resetBody")}</p>
             <div className="mt-4 flex flex-col gap-2">
               <button onClick={() => resetAll(true)} className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
-                Sample Data Wapas Lao (demo)
+                {t("app.resetSample")}
               </button>
               <button onClick={() => resetAll(false)} className="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-700">
-                Sab Khali Kar Do (fresh start)
+                {t("app.resetEmpty")}
               </button>
               <button onClick={() => setConfirmReset(false)} className="rounded-lg border border-zinc-200 px-4 py-2.5 text-sm font-bold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200">
-                Cancel — Data Rehne Do
+                {t("app.resetCancel")}
               </button>
             </div>
           </div>
         </div>
       )}
     </div>
+    </LangContext.Provider>
   );
 }
