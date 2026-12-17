@@ -347,18 +347,16 @@ export default function ShopApp() {
           </div>
 
           <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
-            {section === "dashboard" && <DashboardView db={db} onNavigate={(s) => setSection(s as Section)} />}
-            {section === "sales" && <SalesView db={db} onCreateSale={createSale} onDeleteSale={deleteSale} />}
-            {section === "purchase" && <PurchaseView db={db} onCreatePurchase={createPurchase} onDeletePurchase={deletePurchase} onPaySupplier={paySupplier} />}
-            {section === "products" && <ProductsView db={db} onAdd={addProduct} onUpdate={updateProduct} onDelete={deleteProduct} />}
-            {section === "customers" && (
-              <CustomersView db={db} onAdd={addCustomer} onUpdate={updateCustomer} onDelete={deleteCustomer} onOpenKhata={openKhata} />
-            )}
-            {section === "suppliers" && <SuppliersView db={db} onAdd={addSupplier} onUpdate={updateSupplier} onDelete={deleteSupplier} />}
-            {section === "udhaar" && (
-              <UdhaarView key={khataTarget?.nonce ?? 0} db={db} onAddEntry={addLedgerEntry} initialCustomerId={khataTarget?.id ?? null} />
-            )}
-            {section === "kharcha" && <KharchaView db={db} onAdd={addExpense} onUpdate={updateExpense} onDelete={deleteExpense} />}
+            <div className="space-y-6">
+                <DashboardView db={db} />
+                <SalesView db={db} onCreateSale={createSale} onDeleteSale={deleteSale} />
+                <PurchaseView db={db} onCreatePurchase={createPurchase} onDeletePurchase={deletePurchase} onPaySupplier={paySupplier} />
+                <ProductsView db={db} onAdd={addProduct} onUpdate={updateProduct} onDelete={deleteProduct} />
+                <CustomersView db={db} onAdd={addCustomer} onUpdate={updateCustomer} onDelete={deleteCustomer} onOpenKhata={openKhata} />
+                <SuppliersView db={db} onAdd={addSupplier} onUpdate={updateSupplier} onDelete={deleteSupplier} />
+                <UdhaarView key={khataTarget?.nonce ?? 0} db={db} onAddEntry={addLedgerEntry} initialCustomerId={khataTarget?.id ?? null} />
+                <KharchaView db={db} onAdd={addExpense} onUpdate={updateExpense} onDelete={deleteExpense} />
+            </div>
 
             <p className="mt-8 text-center text-xs text-zinc-400 dark:text-zinc-500 lg:hidden">
               <button onClick={() => setConfirmReset(true)} className="font-semibold hover:text-red-500">↺ {t("app.reset")}</button> • MyShop

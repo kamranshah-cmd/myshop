@@ -30,10 +30,8 @@ function last7Days(db: ShopDB) {
 
 export default function DashboardView({
   db,
-  onNavigate,
 }: {
   db: ShopDB;
-  onNavigate: (section: string) => void;
 }) {
   const { t } = useLang();
   const today = todayStr();
@@ -80,10 +78,10 @@ export default function DashboardView({
           </p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => onNavigate("sales")} className="rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
+          <button className="rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
             {t("dash.newSale")}
           </button>
-          <button onClick={() => onNavigate("kharcha")} className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+          <button className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
             {t("dash.newKharcha")}
           </button>
         </div>
@@ -152,7 +150,7 @@ export default function DashboardView({
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-bold text-zinc-900 dark:text-zinc-50">{t("dash.recentSales")}</h3>
-            <button onClick={() => onNavigate("sales")} className="text-xs font-bold text-slate-600 hover:underline">
+            <button className="text-xs font-bold text-slate-600 hover:underline">
               {t("dash.viewAll")}
             </button>
           </div>
@@ -185,7 +183,7 @@ export default function DashboardView({
               <h3 className="font-bold text-zinc-900 dark:text-zinc-50">
                 âš ï¸ {t("dash.lowStock")} <span className="text-red-500">({lowStock.length})</span>
               </h3>
-              <button onClick={() => onNavigate("products")} className="text-xs font-bold text-slate-600 hover:underline">
+              <button className="text-xs font-bold text-slate-600 hover:underline">
                 {t("nav.products")} â†’
               </button>
             </div>
