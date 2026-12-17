@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 // ---------- Buttons / inputs ke common styles ----------
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[.98] disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-900 active:scale-[.98] disabled:opacity-50";
 export const btnSecondary =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800";
 export const btnDanger =
@@ -13,7 +13,7 @@ export const btnDanger =
 export const btnGhost =
   "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-800 dark:hover:bg-zinc-800 dark:hover:text-zinc-100";
 export const inputCls =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
+  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-slate-600 focus:ring-2 focus:ring-slate-600/20 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
 export const labelCls = "mb-1 block text-xs font-semibold tracking-wide text-zinc-500 dark:text-zinc-400";
 
 // ---------- Components ----------
@@ -52,7 +52,7 @@ export function Badge({
 }) {
   const tones: Record<string, string> = {
     zinc: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-    green: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+    green: "bg-slate-100 text-slate-800 dark:bg-slate-900/40 dark:text-slate-300",
     red: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
     amber: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
     blue: "bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300",

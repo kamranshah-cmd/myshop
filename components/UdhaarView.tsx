@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import type { LedgerInput, ShopDB } from "@/lib/shop";
@@ -53,7 +53,7 @@ export default function UdhaarView({
     [db, search]
   );
 
-  // Selected customer ka khata — running balance ke saath
+  // Selected customer ka khata â€” running balance ke saath
   const customerLedger = useMemo(() => {
     if (!selectedCustomer) return [];
     const entries = db.ledger
@@ -96,8 +96,8 @@ export default function UdhaarView({
     });
     setSavedMsg(
       entryFor.type === "Payment"
-        ? `✅ ${t("ud.savedPay", { name: entryFor.partyName, amount: fmtRs(amt) })}`
-        : `✅ ${t("ud.savedUdhaar", { name: entryFor.partyName, amount: fmtRs(amt) })}`
+        ? `âœ… ${t("ud.savedPay", { name: entryFor.partyName, amount: fmtRs(amt) })}`
+        : `âœ… ${t("ud.savedUdhaar", { name: entryFor.partyName, amount: fmtRs(amt) })}`
     );
     setEntryFor(null);
     setTimeout(() => setSavedMsg(""), 3500);
@@ -111,7 +111,7 @@ export default function UdhaarView({
       </div>
 
       {savedMsg && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-300">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 dark:border-slate-900 dark:bg-slate-900/20 dark:text-slate-300">
           {savedMsg}
         </div>
       )}
@@ -123,10 +123,10 @@ export default function UdhaarView({
 
       {/* Tabs */}
       <div className="flex gap-2">
-        <button onClick={() => setTab("customer")} className={`rounded-lg px-4 py-2 text-sm font-bold transition ${tab === "customer" ? "bg-emerald-600 text-white" : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"}`}>
+        <button onClick={() => setTab("customer")} className={`rounded-lg px-4 py-2 text-sm font-bold transition ${tab === "customer" ? "bg-slate-600 text-white" : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"}`}>
           {t("ud.tabCustomer")}
         </button>
-        <button onClick={() => setTab("supplier")} className={`rounded-lg px-4 py-2 text-sm font-bold transition ${tab === "supplier" ? "bg-emerald-600 text-white" : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"}`}>
+        <button onClick={() => setTab("supplier")} className={`rounded-lg px-4 py-2 text-sm font-bold transition ${tab === "supplier" ? "bg-slate-600 text-white" : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"}`}>
           {t("ud.tabSupplier")}
         </button>
       </div>
@@ -147,16 +147,16 @@ export default function UdhaarView({
                     onClick={() => setSelectedCustomer(c.id)}
                     className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition ${
                       selectedCustomer === c.id
-                        ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20"
+                        ? "border-slate-500 bg-slate-50 dark:bg-slate-900/20"
                         : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
                     }`}
                   >
                     <span>
                       <span className="block font-semibold text-zinc-900 dark:text-zinc-100">{c.name}</span>
-                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">{c.phone || "—"}</span>
+                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">{c.phone || "â€”"}</span>
                     </span>
                     <span className="text-right">
-                      {bal > 0 ? <span className="font-bold text-amber-600">{t("cust.lenaAmt", { amount: fmtRs(bal) })}</span> : bal < 0 ? <span className="font-bold text-sky-600">{t("cust.zyadaAmt", { amount: fmtRs(-bal) })}</span> : <span className="font-bold text-emerald-600">{t("cust.settled")}</span>}
+                      {bal > 0 ? <span className="font-bold text-amber-600">{t("cust.lenaAmt", { amount: fmtRs(bal) })}</span> : bal < 0 ? <span className="font-bold text-sky-600">{t("cust.zyadaAmt", { amount: fmtRs(-bal) })}</span> : <span className="font-bold text-slate-600">{t("cust.settled")}</span>}
                     </span>
                   </button>
                 ))}
@@ -168,7 +168,7 @@ export default function UdhaarView({
           <div className="lg:col-span-3">
             {!selectedCustomerObj ? (
               <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-14 text-center dark:border-zinc-700 dark:bg-zinc-900">
-                <p className="text-3xl">📒</p>
+                <p className="text-3xl">ðŸ“’</p>
                 <p className="mt-2 font-semibold text-zinc-800 dark:text-zinc-100">{t("ud.pickCustomerTitle")}</p>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("ud.pickCustomerSub")}</p>
               </div>
@@ -179,7 +179,7 @@ export default function UdhaarView({
                     <p className="text-lg font-bold text-zinc-900 dark:text-zinc-50">{selectedCustomerObj.name}</p>
                     <p className="text-sm text-zinc-500 dark:text-zinc-400">
                       {t("ud.baqiUdhaar")}{" "}
-                      <b className={customerBalance(db, selectedCustomerObj.id) > 0 ? "text-amber-600" : "text-emerald-600"}>
+                      <b className={customerBalance(db, selectedCustomerObj.id) > 0 ? "text-amber-600" : "text-slate-600"}>
                         {fmtRs(customerBalance(db, selectedCustomerObj.id))}
                       </b>
                     </p>
@@ -206,8 +206,8 @@ export default function UdhaarView({
                         <tr key={e.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                           <td className={tdCls}>{fmtDate(e.date)}</td>
                           <td className={tdCls}>{e.note}</td>
-                          <td className={tdCls}>{e.type === "Udhaar" ? <span className="font-semibold text-amber-600">{fmtRs(e.amount)}</span> : "—"}</td>
-                          <td className={tdCls}>{e.type === "Payment" ? <span className="font-semibold text-emerald-600">{fmtRs(e.amount)}</span> : "—"}</td>
+                          <td className={tdCls}>{e.type === "Udhaar" ? <span className="font-semibold text-amber-600">{fmtRs(e.amount)}</span> : "â€”"}</td>
+                          <td className={tdCls}>{e.type === "Payment" ? <span className="font-semibold text-slate-600">{fmtRs(e.amount)}</span> : "â€”"}</td>
                           <td className={tdCls}><b>{fmtRs(e.running)}</b></td>
                         </tr>
                       ))
@@ -229,13 +229,13 @@ export default function UdhaarView({
               <div className="space-y-2">
                 {suppliersWithBal.map(({ s, bal }) => (
                   <button key={s.id} onClick={() => setSelectedSupplier(s.id)}
-                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition ${selectedSupplier === s.id ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20" : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"}`}>
+                    className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition ${selectedSupplier === s.id ? "border-slate-500 bg-slate-50 dark:bg-slate-900/20" : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"}`}>
                     <span>
                       <span className="block font-semibold text-zinc-900 dark:text-zinc-100">{s.name}</span>
-                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">{s.company || s.phone || "—"}</span>
+                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">{s.company || s.phone || "â€”"}</span>
                     </span>
                     <span className="text-right">
-                      {bal > 0 ? <span className="font-bold text-red-500">{t("sup.denaAmt", { amount: fmtRs(bal) })}</span> : <span className="font-bold text-emerald-600">{t("cust.settled")}</span>}
+                      {bal > 0 ? <span className="font-bold text-red-500">{t("sup.denaAmt", { amount: fmtRs(bal) })}</span> : <span className="font-bold text-slate-600">{t("cust.settled")}</span>}
                     </span>
                   </button>
                 ))}
@@ -246,7 +246,7 @@ export default function UdhaarView({
           <div className="lg:col-span-3">
             {!selectedSupplierObj ? (
               <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-14 text-center dark:border-zinc-700 dark:bg-zinc-900">
-                <p className="text-3xl">🚚</p>
+                <p className="text-3xl">ðŸšš</p>
                 <p className="mt-2 font-semibold text-zinc-800 dark:text-zinc-100">{t("ud.pickSupplierTitle")}</p>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("ud.pickSupplierSub")}</p>
               </div>
@@ -283,11 +283,11 @@ export default function UdhaarView({
                           </tr>
                         ))}
                         {supplierPayments.map((e) => (
-                          <tr key={e.id} className="bg-emerald-50/50 hover:bg-emerald-50 dark:bg-emerald-900/10">
+                          <tr key={e.id} className="bg-slate-50/50 hover:bg-slate-50 dark:bg-slate-900/10">
                             <td className={tdCls}>{fmtDate(e.date)}</td>
-                            <td className={tdCls}>💸 {e.note}</td>
-                            <td className={tdCls} colSpan={2}><span className="font-semibold text-emerald-600">{t("ud.paymentRow", { amount: fmtRs(e.amount) })}</span></td>
-                            <td className={tdCls}>—</td>
+                            <td className={tdCls}>ðŸ’¸ {e.note}</td>
+                            <td className={tdCls} colSpan={2}><span className="font-semibold text-slate-600">{t("ud.paymentRow", { amount: fmtRs(e.amount) })}</span></td>
+                            <td className={tdCls}>â€”</td>
                           </tr>
                         ))}
                       </>
@@ -305,7 +305,7 @@ export default function UdhaarView({
         <Modal
           title={entryFor.type === "Payment" ? (entryFor.partyType === "customer" ? t("ud.entryPayCustomer") : t("ud.entryPaySupplier")) : t("ud.entryUdhaarTitle")}
           onClose={() => setEntryFor(null)}
-          footer={<><button onClick={() => setEntryFor(null)} className={btnSecondary}>{t("common.cancel")}</button><button onClick={saveEntry} disabled={!(Number(amount) > 0)} className={btnPrimary}>{t("common.save")} ✓</button></>}
+          footer={<><button onClick={() => setEntryFor(null)} className={btnSecondary}>{t("common.cancel")}</button><button onClick={saveEntry} disabled={!(Number(amount) > 0)} className={btnPrimary}>{t("common.save")} âœ“</button></>}
         >
           <div className="space-y-3">
             <p className="text-sm text-zinc-600 dark:text-zinc-300">
@@ -326,3 +326,4 @@ export default function UdhaarView({
     </div>
   );
 }
+

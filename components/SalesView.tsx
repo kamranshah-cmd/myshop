@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Fragment, useMemo, useState } from "react";
 import type { LineItem, PaymentType, Sale, SaleInput, ShopDB } from "@/lib/shop";
@@ -78,7 +78,7 @@ export default function SalesView({
       paid,
       paymentType,
     });
-    setSavedMsg(`✅ ${t("sale.saved", { invoice: sale.invoice, total: fmtRs(sale.total) })}`);
+    setSavedMsg(`âœ… ${t("sale.saved", { invoice: sale.invoice, total: fmtRs(sale.total) })}`);
     resetForm();
     setShowForm(false);
     setTimeout(() => setSavedMsg(""), 4000);
@@ -99,7 +99,7 @@ export default function SalesView({
       </div>
 
       {savedMsg && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-300">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 dark:border-slate-900 dark:bg-slate-900/20 dark:text-slate-300">
           {savedMsg}
         </div>
       )}
@@ -125,7 +125,7 @@ export default function SalesView({
                     disabled={isCashCustomer && pt !== "Cash"}
                     onClick={() => setPaymentType(pt)}
                     className={`flex-1 px-2 py-2 text-sm font-semibold transition ${
-                      paymentType === pt ? "bg-emerald-600 text-white" : "bg-white text-zinc-600 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300"
+                      paymentType === pt ? "bg-slate-600 text-white" : "bg-white text-zinc-600 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300"
                     } disabled:opacity-40`}
                   >
                     {paymentLabel(t, pt)}
@@ -146,10 +146,10 @@ export default function SalesView({
                   key={p.id}
                   type="button"
                   onClick={() => addProduct(p.id)}
-                  className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-left text-xs transition hover:border-emerald-400 hover:bg-emerald-50 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:bg-emerald-900/20"
+                  className="rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-left text-xs transition hover:border-slate-400 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:bg-slate-900/20"
                 >
                   <span className="font-semibold text-zinc-800 dark:text-zinc-100">{p.name}</span>{" "}
-                  <span className="text-zinc-500 dark:text-zinc-400">• {fmtRs(p.salePrice)} • {t("common.stock")} {p.stock}</span>
+                  <span className="text-zinc-500 dark:text-zinc-400">â€¢ {fmtRs(p.salePrice)} â€¢ {t("common.stock")} {p.stock}</span>
                 </button>
               ))}
             </div>
@@ -176,7 +176,7 @@ export default function SalesView({
                       <tr key={i.productId} className="border-t border-zinc-100 dark:border-zinc-800">
                         <td className="py-2 pr-2">
                           <span className="font-medium text-zinc-900 dark:text-zinc-100">{i.name}</span>
-                          {stockLow && <span className="ml-1 text-xs font-bold text-red-500">⚠️ {t("sale.stockIs", { stock: p.stock })}</span>}
+                          {stockLow && <span className="ml-1 text-xs font-bold text-red-500">âš ï¸ {t("sale.stockIs", { stock: p.stock })}</span>}
                         </td>
                         <td className="py-2 pr-2">
                           <input type="number" min={1} value={i.qty}
@@ -190,7 +190,7 @@ export default function SalesView({
                         </td>
                         <td className="py-2 pr-2 font-semibold text-zinc-900 dark:text-zinc-100">{fmtRs(i.qty * i.price)}</td>
                         <td className="py-2">
-                          <button type="button" onClick={() => setItems((prev) => prev.filter((x) => x.productId !== i.productId))} className="text-red-500 hover:text-red-700">✕</button>
+                          <button type="button" onClick={() => setItems((prev) => prev.filter((x) => x.productId !== i.productId))} className="text-red-500 hover:text-red-700">âœ•</button>
                         </td>
                       </tr>
                     );
@@ -227,7 +227,7 @@ export default function SalesView({
             </div>
           </div>
 
-          {overStock && <p className="mt-2 text-sm font-semibold text-red-600">⚠️ {t("sale.overStockWarn")}</p>}
+          {overStock && <p className="mt-2 text-sm font-semibold text-red-600">âš ï¸ {t("sale.overStockWarn")}</p>}
 
           <div className="mt-4 flex justify-end gap-2">
             <button onClick={() => { resetForm(); setShowForm(false); }} className={btnSecondary}>{t("common.cancel")}</button>
@@ -261,18 +261,18 @@ export default function SalesView({
               <Fragment key={s.id}>
                 <tr className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                   <td className={tdCls}>
-                    <button onClick={() => setExpanded(expanded === s.id ? null : s.id)} className="font-bold text-emerald-700 hover:underline dark:text-emerald-400">
-                      {s.invoice} {expanded === s.id ? "▾" : "▸"}
+                    <button onClick={() => setExpanded(expanded === s.id ? null : s.id)} className="font-bold text-slate-700 hover:underline dark:text-slate-400">
+                      {s.invoice} {expanded === s.id ? "â–¾" : "â–¸"}
                     </button>
                   </td>
                   <td className={tdCls}>{fmtDate(s.date)}</td>
                   <td className={tdCls}>{s.customerName}</td>
-                  <td className={tdCls}><b>{fmtRs(s.total)}</b>{s.discount > 0 && <span className="text-xs text-zinc-500"> (−{fmtRs(s.discount)})</span>}</td>
+                  <td className={tdCls}><b>{fmtRs(s.total)}</b>{s.discount > 0 && <span className="text-xs text-zinc-500"> (âˆ’{fmtRs(s.discount)})</span>}</td>
                   <td className={tdCls}>{fmtRs(s.paid)}</td>
-                  <td className={tdCls}>{s.total - s.paid > 0 ? <span className="font-semibold text-amber-600">{fmtRs(s.total - s.paid)}</span> : "—"}</td>
+                  <td className={tdCls}>{s.total - s.paid > 0 ? <span className="font-semibold text-amber-600">{fmtRs(s.total - s.paid)}</span> : "â€”"}</td>
                   <td className={tdCls}><Badge tone={s.paymentType === "Cash" ? "green" : s.paymentType === "Udhaar" ? "amber" : "blue"}>{paymentLabel(t, s.paymentType)}</Badge></td>
                   <td className={tdCls}>
-                    <button onClick={() => setConfirmDelete(s)} className={`${btnGhost} hover:!text-red-600`}>🗑️ {t("common.delete")}</button>
+                    <button onClick={() => setConfirmDelete(s)} className={`${btnGhost} hover:!text-red-600`}>ðŸ—‘ï¸ {t("common.delete")}</button>
                   </td>
                 </tr>
                 {expanded === s.id && (
@@ -280,7 +280,7 @@ export default function SalesView({
                     <td colSpan={8} className="bg-zinc-50 px-4 py-3 dark:bg-zinc-800/30">
                       <ul className="space-y-1 text-sm text-zinc-700 dark:text-zinc-300">
                         {s.items.map((i, idx) => (
-                          <li key={idx}>• {i.name} — {i.qty} × {fmtRs(i.price)} = <b>{fmtRs(i.qty * i.price)}</b></li>
+                          <li key={idx}>â€¢ {i.name} â€” {i.qty} Ã— {fmtRs(i.price)} = <b>{fmtRs(i.qty * i.price)}</b></li>
                         ))}
                       </ul>
                     </td>
@@ -303,3 +303,4 @@ export default function SalesView({
     </div>
   );
 }
+

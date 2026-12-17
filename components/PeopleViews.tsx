@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import type { Customer, ShopDB, Supplier } from "@/lib/shop";
@@ -63,15 +63,15 @@ export function CustomersView({
               return (
                 <tr key={c.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                   <td className={tdCls}><p className="font-semibold text-zinc-900 dark:text-zinc-100">{c.name}</p></td>
-                  <td className={tdCls}>{c.phone ? <a href={`tel:${c.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{c.phone}</a> : "—"}</td>
-                  <td className={tdCls}>{c.address || "—"}</td>
+                  <td className={tdCls}>{c.phone ? <a href={`tel:${c.phone}`} className="text-slate-700 hover:underline dark:text-slate-400">{c.phone}</a> : "â€”"}</td>
+                  <td className={tdCls}>{c.address || "â€”"}</td>
                   <td className={tdCls}>
                     {bal > 0 ? <Badge tone="amber">{t("cust.lenaAmt", { amount: fmtRs(bal) })}</Badge> : bal < 0 ? <Badge tone="blue">{t("cust.zyadaAmt", { amount: fmtRs(-bal) })}</Badge> : <Badge tone="green">{t("cust.settled")}</Badge>}
                   </td>
                   <td className={tdCls}>
                     <button onClick={() => onOpenKhata(c.id)} className={btnGhost}>{t("cust.khataBtn")}</button>
-                    <button onClick={() => openEdit(c)} className={btnGhost}>✏️ {t("common.edit")}</button>
-                    <button onClick={() => setConfirmDelete(c)} className={`${btnGhost} hover:!text-red-600`}>🗑️</button>
+                    <button onClick={() => openEdit(c)} className={btnGhost}>âœï¸ {t("common.edit")}</button>
+                    <button onClick={() => setConfirmDelete(c)} className={`${btnGhost} hover:!text-red-600`}>ðŸ—‘ï¸</button>
                   </td>
                 </tr>
               );
@@ -155,12 +155,12 @@ export function SuppliersView({
               return (
                 <tr key={s.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/40">
                   <td className={tdCls}><p className="font-semibold text-zinc-900 dark:text-zinc-100">{s.name}</p></td>
-                  <td className={tdCls}>{s.company || "—"}</td>
-                  <td className={tdCls}>{s.phone ? <a href={`tel:${s.phone}`} className="text-emerald-700 hover:underline dark:text-emerald-400">{s.phone}</a> : "—"}</td>
+                  <td className={tdCls}>{s.company || "â€”"}</td>
+                  <td className={tdCls}>{s.phone ? <a href={`tel:${s.phone}`} className="text-slate-700 hover:underline dark:text-slate-400">{s.phone}</a> : "â€”"}</td>
                   <td className={tdCls}>{bal > 0 ? <Badge tone="red">{t("sup.denaAmt", { amount: fmtRs(bal) })}</Badge> : <Badge tone="green">{t("cust.settled")}</Badge>}</td>
                   <td className={tdCls}>
-                    <button onClick={() => openEdit(s)} className={btnGhost}>✏️ {t("common.edit")}</button>
-                    <button onClick={() => setConfirmDelete(s)} className={`${btnGhost} hover:!text-red-600`}>🗑️ {t("common.delete")}</button>
+                    <button onClick={() => openEdit(s)} className={btnGhost}>âœï¸ {t("common.edit")}</button>
+                    <button onClick={() => setConfirmDelete(s)} className={`${btnGhost} hover:!text-red-600`}>ðŸ—‘ï¸ {t("common.delete")}</button>
                   </td>
                 </tr>
               );
@@ -188,3 +188,4 @@ export function SuppliersView({
     </div>
   );
 }
+

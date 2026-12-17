@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import type { Product, ShopDB } from "@/lib/shop";
@@ -107,14 +107,14 @@ export default function ProductsView({
                   <td className={tdCls}>{fmtRs(p.purchasePrice)}</td>
                   <td className={tdCls}>
                     <span className="font-semibold text-zinc-900 dark:text-zinc-100">{fmtRs(p.salePrice)}</span>
-                    {m > 0 && <span className="ml-1 text-xs text-emerald-600">(+{m.toFixed(0)}%)</span>}
+                    {m > 0 && <span className="ml-1 text-xs text-slate-600">(+{m.toFixed(0)}%)</span>}
                   </td>
                   <td className={tdCls}>
                     <Badge tone={low ? "red" : "green"}>{p.stock} {unitLabel(t, p.unit)}</Badge>
                   </td>
                   <td className={tdCls}>
-                    <button onClick={() => openEdit(p)} className={btnGhost}>✏️ {t("common.edit")}</button>
-                    <button onClick={() => setConfirmDelete(p)} className={`${btnGhost} hover:!text-red-600`}>🗑️ {t("common.delete")}</button>
+                    <button onClick={() => openEdit(p)} className={btnGhost}>âœï¸ {t("common.edit")}</button>
+                    <button onClick={() => setConfirmDelete(p)} className={`${btnGhost} hover:!text-red-600`}>ðŸ—‘ï¸ {t("common.delete")}</button>
                   </td>
                 </tr>
               );
@@ -162,7 +162,7 @@ export default function ProductsView({
               </select>
             </Field>
             {form.purchasePrice > 0 && (
-              <p className="col-span-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300">
+              <p className="col-span-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-800 dark:bg-slate-900/20 dark:text-slate-300">
                 {t("prod.marginOn")} <b>{fmtRs(form.salePrice - form.purchasePrice)}</b> ({margin.toFixed(0)}%)
               </p>
             )}
@@ -194,3 +194,4 @@ export default function ProductsView({
     </div>
   );
 }
+

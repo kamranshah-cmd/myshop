@@ -257,13 +257,13 @@ export default function ShopApp() {
     >
       <div className="flex">
         {/* Sidebar — desktop */}
-        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-zinc-950 text-zinc-200 lg:flex">
-          <div className="border-b border-zinc-800 px-5 py-5">
-            <p className="text-xl font-black tracking-tight text-white">
-              My<span className="text-emerald-400">Shop</span> <span aria-hidden>🏪</span>
+        <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-white text-zinc-900 border-r border-zinc-200 shadow-sm lg:flex">
+          <div className="border-b border-zinc-200 px-5 py-5">
+            <p className="text-xl font-black tracking-tight text-zinc-900">
+              My<span className="text-slate-600">Shop</span> <span aria-hidden>🏪</span>
             </p>
-            <p className="mt-0.5 text-xs text-zinc-400">{t("app.tagline")}</p>
-            <LanguageToggle className="mt-3 !border-zinc-700 !bg-zinc-900" />
+            <p className="mt-0.5 text-xs text-zinc-500">{t("app.tagline")}</p>
+            <LanguageToggle className="mt-3 !border-zinc-200 !bg-white !text-zinc-900" />
           </div>
           <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
             {NAV.map((n) => (
@@ -271,26 +271,26 @@ export default function ShopApp() {
                 key={n.id}
                 onClick={() => setSection(n.id)}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
-                  section === n.id ? "bg-emerald-600 text-white shadow" : "text-zinc-300 hover:bg-zinc-900 hover:text-white"
+                  section === n.id ? "bg-slate-800 text-white shadow" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
                 }`}
               >
                 <span className="text-base">{n.icon}</span>
                 <span className="flex-1">{t(`nav.${n.id}`)}</span>
                 {badgeFor(n.id) && (
-                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${n.id === "products" ? "bg-red-500 text-white" : "bg-amber-400 text-zinc-900"}`}>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${n.id === "products" ? "bg-red-500 text-white" : "bg-slate-400 text-zinc-900"}`}>
                     {badgeFor(n.id)}
                   </span>
                 )}
               </button>
             ))}
           </nav>
-          <div className="border-t border-zinc-800 px-5 py-4">
+          <div className="border-t border-zinc-200 px-5 py-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-black text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-600 text-sm font-black text-white">
                 {session.displayName.trim().charAt(0).toUpperCase() || "?"}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold text-white">{session.displayName}</span>
+                <span className="block truncate text-sm font-bold text-zinc-900">{session.displayName}</span>
                 <span className="block truncate text-xs text-zinc-500">@{session.username}</span>
               </span>
             </div>
@@ -316,7 +316,7 @@ export default function ShopApp() {
           <div className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 lg:hidden">
             <div className="flex items-center justify-between px-4 py-3">
               <p className="text-lg font-black text-zinc-900 dark:text-zinc-50">
-                My<span className="text-emerald-600 dark:text-emerald-400">Shop</span> 🏪
+                My<span className="text-slate-600 dark:text-slate-400">Shop</span> 🏪
               </p>
               <div className="flex items-center gap-2">
                 <LanguageToggle />
@@ -336,11 +336,11 @@ export default function ShopApp() {
                   key={n.id}
                   onClick={() => setSection(n.id)}
                   className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap transition ${
-                    section === n.id ? "bg-emerald-600 text-white" : "border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                    section === n.id ? "bg-slate-800 text-white" : "border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
                   }`}
                 >
                   {n.icon} {t(`nav.${n.id}`)}
-                  {badgeFor(n.id) && <span className={`rounded-full px-1 text-[9px] ${n.id === "products" ? "bg-red-500 text-white" : "bg-amber-400 text-zinc-900"}`}>{badgeFor(n.id)}</span>}
+                  {badgeFor(n.id) && <span className={`rounded-full px-1 text-[9px] ${n.id === "products" ? "bg-red-500 text-white" : "bg-slate-400 text-zinc-900"}`}>{badgeFor(n.id)}</span>}
                 </button>
               ))}
             </nav>
@@ -374,7 +374,7 @@ export default function ShopApp() {
             <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">{t("app.resetTitle")}</h3>
             <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{t("app.resetBody")}</p>
             <div className="mt-4 flex flex-col gap-2">
-              <button onClick={() => resetAll(true)} className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">
+              <button onClick={() => resetAll(true)} className="rounded-lg bg-slate-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-900">
                 {t("app.resetSample")}
               </button>
               <button onClick={() => resetAll(false)} className="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-red-700">

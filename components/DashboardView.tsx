@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo } from "react";
 import type { ShopDB } from "@/lib/shop";
@@ -74,13 +74,13 @@ export default function DashboardView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("dash.hello")} 👋</h1>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("dash.hello")} ðŸ‘‹</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            {fmtDate(today)} — {t("dash.subtitle")}
+            {fmtDate(today)} â€” {t("dash.subtitle")}
           </p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => onNavigate("sales")} className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+          <button onClick={() => onNavigate("sales")} className="rounded-lg bg-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700">
             {t("dash.newSale")}
           </button>
           <button onClick={() => onNavigate("kharcha")} className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
@@ -93,7 +93,7 @@ export default function DashboardView({
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard title={t("dash.todaySales")} value={fmtRs(todaySales)} sub={`${db.sales.filter((s) => s.date === today).length} ${t("dash.salesToday")}`} />
         <StatCard title={t("dash.totalSales")} value={fmtRs(totalSales)} sub={`${db.sales.length} ${t("dash.invoices")}`} />
-        <StatCard title={t("dash.profit")} value={fmtRs(profit)} sub={t("dash.profitSub")} accent={profit >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600"} />
+        <StatCard title={t("dash.profit")} value={fmtRs(profit)} sub={t("dash.profitSub")} accent={profit >= 0 ? "text-slate-600 dark:text-slate-400" : "text-red-600"} />
         <StatCard title={t("dash.totalKharcha")} value={fmtRs(totalExpenses)} sub={`${db.expenses.length} ${t("dash.entries")}`} accent="text-amber-600 dark:text-amber-400" />
         <StatCard title={t("dash.receivable")} value={fmtRs(receivable)} sub={t("dash.receivableSub")} accent="text-sky-600 dark:text-sky-400" />
         <StatCard title={t("dash.payable")} value={fmtRs(payable)} sub={t("dash.payableSub")} accent="text-red-500" />
@@ -113,7 +113,7 @@ export default function DashboardView({
                   {d.total > 0 ? fmtRs(d.total).replace("Rs. ", "") : ""}
                 </span>
                 <div
-                  className="w-full rounded-t-md bg-emerald-500 transition-all"
+                  className="w-full rounded-t-md bg-slate-500 transition-all"
                   style={{ height: `${Math.max(3, (d.total / maxDay) * 120)}px` }}
                   title={`${fmtDate(d.date)}: ${fmtRs(d.total)}`}
                 />
@@ -152,7 +152,7 @@ export default function DashboardView({
         <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-bold text-zinc-900 dark:text-zinc-50">{t("dash.recentSales")}</h3>
-            <button onClick={() => onNavigate("sales")} className="text-xs font-bold text-emerald-600 hover:underline">
+            <button onClick={() => onNavigate("sales")} className="text-xs font-bold text-slate-600 hover:underline">
               {t("dash.viewAll")}
             </button>
           </div>
@@ -165,7 +165,7 @@ export default function DashboardView({
                   <div>
                     <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{s.customerName}</p>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {s.invoice} • {fmtDate(s.date)}
+                      {s.invoice} â€¢ {fmtDate(s.date)}
                     </p>
                   </div>
                   <div className="text-right">
@@ -183,10 +183,10 @@ export default function DashboardView({
           <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-bold text-zinc-900 dark:text-zinc-50">
-                ⚠️ {t("dash.lowStock")} <span className="text-red-500">({lowStock.length})</span>
+                âš ï¸ {t("dash.lowStock")} <span className="text-red-500">({lowStock.length})</span>
               </h3>
-              <button onClick={() => onNavigate("products")} className="text-xs font-bold text-emerald-600 hover:underline">
-                {t("nav.products")} →
+              <button onClick={() => onNavigate("products")} className="text-xs font-bold text-slate-600 hover:underline">
+                {t("nav.products")} â†’
               </button>
             </div>
             {lowStock.length === 0 ? (
@@ -215,7 +215,7 @@ export default function DashboardView({
                       {i + 1}. {t_.name}
                     </span>
                     <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                      {t_.qty} {t("dash.pieces")} • <b className="text-zinc-900 dark:text-zinc-100">{fmtRs(t_.amount)}</b>
+                      {t_.qty} {t("dash.pieces")} â€¢ <b className="text-zinc-900 dark:text-zinc-100">{fmtRs(t_.amount)}</b>
                     </span>
                   </li>
                 ))}
@@ -234,3 +234,4 @@ export default function DashboardView({
     </div>
   );
 }
+

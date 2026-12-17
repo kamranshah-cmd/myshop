@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -67,32 +67,32 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950 px-4 py-10">
+    <div className="flex min-h-dvh items-center justify-center bg-zinc-50 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
           <p className="text-5xl">🏪</p>
-          <h1 className="mt-3 text-3xl font-black text-white">
-            My<span className="text-emerald-400">Shop</span>
+          <h1 className="mt-3 text-3xl font-black text-zinc-900">
+            My<span className="text-slate-600">Shop</span>
           </h1>
-          <p className="mt-1 text-sm text-zinc-400">{t("login.subtitle")}</p>
+          <p className="mt-1 text-sm text-zinc-500">{t("login.subtitle")}</p>
           <div className="mt-4 flex justify-center">
             <LanguageToggle />
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-5 shadow-2xl dark:bg-zinc-900 sm:p-6">
-          <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
+        <div className="rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+          <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-zinc-100 p-1">
             <button
               type="button"
               onClick={() => switchMode("login")}
-              className={`rounded-lg py-2 text-sm font-bold transition ${mode === "login" ? "bg-emerald-600 text-white shadow" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"}`}
+              className={`rounded-lg py-2 text-sm font-bold transition ${mode === "login" ? "bg-slate-800 text-white shadow" : "text-zinc-600 hover:text-zinc-900"}`}
             >
               🔐 {t("login.tabLogin")}
             </button>
             <button
               type="button"
               onClick={() => switchMode("register")}
-              className={`rounded-lg py-2 text-sm font-bold transition ${mode === "register" ? "bg-emerald-600 text-white shadow" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-300"}`}
+              className={`rounded-lg py-2 text-sm font-bold transition ${mode === "register" ? "bg-slate-800 text-white shadow" : "text-zinc-600 hover:text-zinc-900"}`}
             >
               ➕ {t("login.tabRegister")}
             </button>
@@ -100,12 +100,12 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
 
           {error && (
             <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-semibold text-red-700 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300">
-              ⚠️ {error}
+              âš ï¸ {error}
             </div>
           )}
           {notice && !error && (
-            <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-800 dark:border-emerald-900 dark:bg-emerald-900/20 dark:text-emerald-300">
-              ✅ {notice}
+            <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-slate-800 dark:border-slate-900 dark:bg-slate-900/20 dark:text-slate-300">
+              âœ… {notice}
             </div>
           )}
 
@@ -138,7 +138,7 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   className={`${inputCls} pr-16`}
                   autoComplete={mode === "login" ? "current-password" : "new-password"}
                 />
@@ -153,7 +153,7 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
             </Field>
 
             <button type="submit" className={`${btnPrimary} w-full !py-2.5 !text-base`}>
-              {mode === "login" ? <>🔐 {t("login.btnLogin")}</> : <>➕ {t("login.btnRegister")}</>}
+              {mode === "login" ? <>ðŸ” {t("login.btnLogin")}</> : <>âž• {t("login.btnRegister")}</>}
             </button>
           </form>
 
@@ -161,7 +161,7 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
             <div className="mt-4 rounded-xl border border-dashed border-zinc-300 bg-zinc-50 px-4 py-3 text-center dark:border-zinc-700 dark:bg-zinc-800/50">
               <p className="text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{t("login.demoTitle")}</p>
               <p className="mt-1 text-sm text-zinc-700 dark:text-zinc-200">
-                {t("login.username")}: <b>{DEFAULT_USERNAME}</b> • {t("login.password")}: <b>{DEFAULT_PASSWORD}</b>
+                {t("login.username")}: <b>{DEFAULT_USERNAME}</b> â€¢ {t("login.password")}: <b>{DEFAULT_PASSWORD}</b>
               </p>
               <button type="button" onClick={fillDemo} className={`${btnSecondary} mt-2 !py-1.5 !text-xs`}>
                 {t("login.demoFill")}
@@ -178,3 +178,4 @@ export default function LoginView({ onLogin }: { onLogin: (user: ShopUser) => vo
     </div>
   );
 }
+
