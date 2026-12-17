@@ -18,6 +18,7 @@ import KharchaView from "./KharchaView";
 type Section = "dashboard" | "sales" | "purchase" | "products" | "customers" | "suppliers" | "udhaar" | "kharcha";
 
 const NAV: { id: Section; icon: string }[] = [
+  { id: "dashboard", icon: "📊" },
   { id: "sales", icon: "🧾" },
   { id: "purchase", icon: "🚚" },
   { id: "products", icon: "📦" },
@@ -25,7 +26,6 @@ const NAV: { id: Section; icon: string }[] = [
   { id: "suppliers", icon: "🏭" },
   { id: "udhaar", icon: "📒" },
   { id: "kharcha", icon: "💸" },
-  { id: "dashboard", icon: "📊" },
 ];
 
 function loadInitialDB(): ShopDB {
