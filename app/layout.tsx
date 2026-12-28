@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 
+import DynamicShell from "./dynamic-shell";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,13 +25,12 @@ export const metadata: Metadata = {
   description: "Sale, Purchase, Products, Customers, Suppliers, Udhaar Khata aur Kharcha — dukaan ka mukammal dashboard",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${nastaliqUrdu.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${nastaliqUrdu.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <DynamicShell>{children}</DynamicShell>
+      </body>
     </html>
   );
 }
