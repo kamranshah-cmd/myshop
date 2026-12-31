@@ -62,7 +62,7 @@ export default function ShellNav() {
                 className="rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 transition hover:bg-red-100 dark:border-red-900 dark:bg-red-900/20 dark:text-red-300"
                 title="Logout"
               >
-                🚪
+                🚪 {t("app.logout")}
               </button>
             </>
           ) : null}

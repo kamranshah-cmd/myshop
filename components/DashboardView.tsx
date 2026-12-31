@@ -72,7 +72,7 @@ export default function DashboardView({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("dash.hello")} ðŸ‘‹</h1>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">{t("dash.hello")}</h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {fmtDate(today)} â€” {t("dash.subtitle")}
           </p>
